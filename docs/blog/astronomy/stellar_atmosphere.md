@@ -232,6 +232,12 @@ luminosity/magnitude v.s. effective temperature/光谱型
 
     光深 (optical depth) $\tau_\nu=\int_0^s\kappa_\nu \rho\,{\rm d}s$
 
+    光子的平均自由程 $\bar{s}$ 对应光深 $\langle \tau_\nu\rangle=1$
+
+    $$
+    \langle \tau_\nu\rangle=\int_0^\infty\tau_\nu \underbrace{p(\tau_\nu)}_{\text{non-absorption in } [0,\tau_\nu]}\,\overbrace{{\rm d}\tau_\nu}^{\text{absorption in }[\tau_\nu,\tau_\nu+{\rm d}\tau_\nu]}=\int_0^\infty\tau_\nu{\rm e}^{-\tau_\nu}\,{\rm d}\tau_\nu=1
+    $$
+
 - 发射系数 $\eta_\nu$ : ${\rm d}I_\nu=\rho\eta_\nu{\rm d}s$
 
     源函数 $S_\nu\equiv \eta_\nu/\kappa_\nu$
@@ -249,3 +255,175 @@ luminosity/magnitude v.s. effective temperature/光谱型
     $$
     \frac{\mathrm{d}I_\nu}{\mathrm{d}s}=-\mu\frac{\mathrm{d}I_\nu}{\mathrm{d}t}
     $$
+
+## 物质函数
+
+### 大气物质的不透明度
+
+- 化学元素丰度：同一体积内某种元素的原子数目与氢原子数目之比
+
+#### 原子的结构和模型
+
+- Bohr model: had certain allowed orbits for electron
+
+    Modern model has electron "cloud" rather than orbit
+
+- 电子状态量子数 $(n,l,m_l,m_s)$
+
+    $n$: 主量子数，量子化轨道半径 $n=1,2,3,\cdots$
+
+    $l$: 角量子数，轨道角动量大小 $l=0,1,2,3,\cdots,n-1$
+
+    $m_l$: 磁量子数，轨道角动量取向 $m_l=0,\pm1,\pm2,\cdots,\pm l$
+
+    $m_s$: 自旋量子数，自旋取向 $m_s=\pm\dfrac{1}{2}$
+
+- 能量只由 $n$ 确定，能级简并度 $\displaystyle g_n=\sum_{l=0}^{n-1}\underbrace{2}_{m_s}\cdot\underbrace{(2l+1)}_{m_l}=2n^2$
+
+- 基态：能量 $\varepsilon_1=0$
+
+    激发态 $\varepsilon_i$
+
+    连续态
+
+#### 不透明度
+
+- 恒星大气的不透明度主要由：
+
+    （1）束缚-束缚跃迁 $\kappa_{ik}$
+
+    （2）束缚-自由跃迁 $\kappa_{if}$
+
+    （3）自由-自由跃迁 $\kappa_{ff}$
+
+    （4）散射过程等效的吸收 $\sigma_e$
+
+    $$
+    \kappa_\nu=\sum(\kappa_{ik}+\kappa_{if}+\kappa_{ff})+\sigma_e
+    $$
+
+- 爱因斯坦概率系数
+
+    自发辐射 $A_{ki}$
+
+    受激辐射/诱导辐射 $B_{ki}$
+
+    受激吸收/光致电离 $B_{ik}$
+
+    爱因斯坦关系（由热动平衡/细致平衡原理给出）
+    $$
+    g_kB_{ki}=g_iB_{ik}
+    $$
+    $$
+    A_{ki}=\frac{2h\nu_{ik}^3}{c^2}B_{ik}
+    $$
+
+- 对于束缚-束缚跃迁过程：
+
+    完全再分布假设：能级的吸收轮廓 $\varphi_\nu$ 等于发射轮廓 $\psi_\nu$
+
+    3个概率：光致电离 $B_{ik}$ , 自发复合 $A_{ki}$ , 光致/感应复合 $B_{ki}$
+
+    3个数目：光致跃迁 $n_i\varphi_\nu B_{ik}I_\nu$ = 自发复合 $n_k\psi_\nu A_{ki}$ + 光致复合 $n_k\psi_\nu B_{ki}I_\nu$
+
+    细致平衡原理给出概率系数关系，谐振子计算给出吸收概率系数，最后给出发射和吸收系数 $\kappa,\eta$（感应复合当作负吸收放到吸收系数）
+
+- 对于束缚-自由跃迁过程：
+
+    记光致电离概率 $P_\nu$ 数目 $n_0 P_\nu I_\nu$
+
+    自发复合概率 $G(v)$ 数目 $n_1 vG\dfrac{\mathrm{d}n_e}{\mathrm{d}v}$
+
+    感应复合概率 $F(v)$ 数目 $n_1 vF\dfrac{\mathrm{d}n_e}{\mathrm{d}v}I_\nu$
+
+    由细致平衡原理（电离=复合）给出 Einstein-Milne 关系
+    $$
+    \frac{G}{F}=\frac{2h\nu^3}{c^2}
+    $$
+    $$
+    P_\nu=\frac{2U_1}{U_0}\frac{4\pi m^2 v^2}{h^2}F=\frac{4\pi}{h\nu}\frac{U_1}{U_0}\left(\frac{mcv}{h\nu}\right)^2G
+    $$
+
+- 对于自由-自由跃迁过程：
+
+    记自由-自由吸收概率 $P_\nu$ 数目 $n_in_ef(\varepsilon_0)P_\nu I_\nu$
+
+    自发辐射概率 $Q_\nu$ 数目 $n_in_ef(\varepsilon)Q_\nu$
+
+    感应辐射概率 $R_\nu$ 数目 $n_in_ef(\varepsilon)R_\nu I_\nu$
+
+- 对于散射过程：
+
+    光子在自由电子上的汤姆孙散射 （低速，只变方向） $\sigma_e$
+
+    光子在自由电子上的康普顿散射 （高速，方向频率都变） $\sigma_C$
+
+    束缚电荷的瑞利散射 $\sigma_R$
+
+- 平均不透明度近似：与频率无关 ${\rm d}\tau=-\rho\kappa_P{\rm d}z$
+
+#### 原子和离子的连续吸收
+
+- 类氢原子的吸收系数：
+
+    束缚-自由吸收 吸收系数 $(k_\nu)_{\rm bf}\sim n^{-5}\nu^{-3}$ （$n$ 是能级主量子数）
+
+    自由-自由吸收 吸收系数 $(k_\nu)_{\rm ff}$
+
+- 各类光谱型恒星大气辐射的吸收：
+
+    | 光谱型 | 主要吸收 |
+    |:---|:---|
+    | O 型 | 自由电子散射 |
+    | O-B2 型 | 自由电子散射、中性氢 |
+    | B2->更晚 B 型 | 中性氢吸收，紫外考虑金属 bf 和 ff 产生的吸收 |
+    | A0 型 | 中性氢，${\rm H}_2^+$ |
+    | A0->更晚型 | ${\rm H}^-$ 重要性增加 |
+    | 晚 A 和 F 型 | ${\rm H}^-$ 起决定作用 |
+    | F 型 | 还要考虑 ${\rm H}_2$ 分子吸收 |
+    | F5-G 型 | ${\rm H}^-$ 的作用占 $60\%$，金属在紫外特别重要，氢原子光电吸收减弱，但中性氢原子等的瑞利散射在短波区不可忽略 |
+    | K, M 等晚型 | 分子的分立跃迁、${\rm H}_2$ 的瑞利散射、分子的离解（红外）、尘埃包层中的尘埃吸收 |
+
+### 物态方程
+
+- 物态方程 $\rho=\rho(P,T,X_i)$
+
+    总压强 $P=P_R+R_g$
+
+- 辐射压强 $P_R$
+    $$
+    P_R=\frac{1}{3}u=\frac{1}{3}aT^4
+    $$
+    其中 $a=4\sigma_{\rm SB}/c$, $\sigma_{\rm SB}=5.67\times 10^{-5}\,{\rm erg}\,{\rm cm}^{-2}\,{\rm s}^{-1}\,{\rm K}^{-4}$
+
+- 气体压强 $P_g$
+
+    1. 大气由原子、离子和电子组成：
+        $$
+        P_g=P_\alpha+P_e=(n_\alpha+n_e)kT
+        $$
+    2. 大气由原子、离子和分子态氢组成：
+        $$
+        P_H=n_HkT=[n(H)+n(H^-)+n(H^+)+2n(H_2)+2n(H_2^+)]kT
+        $$
+
+- Local Thermodynamic Equilibrium (LTE): 低温高密
+
+    LTE: $n_i=n_i(T,n_e)$
+
+    NLTE: $n_i=n_i(T,n_e,J)$
+
+- 一般形式的气体压强 $P_g=nkT$
+
+    粒子数密度 $n=n_e+\sum_\alpha\sum_\beta\sum_i n_i^{\alpha\beta}$
+
+    密度 $\rho=\sum_\alpha m_\alpha \sum_\beta\sum_i n_i^{\alpha\beta}$
+
+    （$\alpha$ 粒子类型，$\beta$ 电离度，$i$ 激发态）
+
+    求解 $n_i^{\alpha\beta}$:
+
+    (1) LTE: Saha 公式 + 粒子数守恒 + 电荷守恒 （由局部热力学参量确定）
+
+    (2) NLTE: 统计平衡方程 + 粒子数守恒 + 电荷守恒 （不能由局部热力学参量确定）
+
