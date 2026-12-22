@@ -427,3 +427,125 @@ luminosity/magnitude v.s. effective temperature/光谱型
 
     (2) NLTE: 统计平衡方程 + 粒子数守恒 + 电荷守恒 （不能由局部热力学参量确定）
 
+## 恒星大气的基本方程组
+
+### 统计平衡方程
+
+- 原子每个能级上的占据数为常数，不随时间变化
+    $$
+    \frac{\mathrm{d}}{\mathrm{d}t}n_i^{\alpha\beta}=0
+    $$
+
+- 从能级 $i$ 跃迁到 $j$ 的概率 $P_{ij}$
+
+    与辐射场有关
+
+    由辐射和碰撞部分组成 $P_{ij}=R_{ij}+C_{ij}$
+
+### 粒子数守恒和电荷守恒方程
+
+- 总粒子数守恒
+    $$
+    n=n_e+\sum_\alpha\sum_\beta\sum_i n_i^{\alpha\beta}
+    $$
+- 元素 $\alpha$ 的粒子数守恒
+    $$
+    n X_\alpha=\sum_\beta\sum_i n_i^{\alpha\beta}
+    $$
+- 电荷守恒 （恒星大气电中性）
+    $$
+    n_e=\sum_\alpha\sum_\beta\beta\sum_i n_i^{\alpha\beta}
+    $$
+
+### 流体静力学平衡方程
+
+- 流体静力平衡
+    $$
+    \frac{\mathrm{d}P}{\mathrm{d}r}=-\rho(r)g(r)
+    $$
+
+- Barometric 公式（等温大气的密度分布）
+    $$
+    P=\frac{\rho kT}{m_H\mu}=\frac{\rho RT}{\mu}=N_gkT
+    $$
+    $$
+    \Rightarrow \rho(r)=\rho(r_0){\rm e}^{-(r-r_0)/H}
+    $$
+    with scale height $H=\dfrac{kT}{gm_H\mu}$
+
+### 辐射转移方程
+
+- 辐射转移方程
+    $$
+    \mu\frac{\mathrm{d}I_\nu}{\mathrm{d}z}=-\kappa_\nu I_\nu+\eta_\nu
+    $$
+    $$
+    \mu\frac{\mathrm{d}I_\nu}{\mathrm{d}\tau_\nu}=I_\nu-\eta_\nu/\kappa_\nu=I_\nu-S_\nu
+    $$
+
+- 通解：
+    $$
+    \frac{\mathrm{d}}{\mathrm{d}\tau_\nu}\left(I_\nu{\rm e}^{-\tau_\nu/\mu}\right)=-\frac{1}{\mu}S_\nu{\rm e}^{-\tau_\nu/\mu}
+    $$
+    $$
+    I_\nu(0)=I_\nu(\tau_\nu){\rm e}^{-\tau_\nu/\mu}+\int_0^{\tau_\nu}S_\nu{\rm e}^{-t_\nu/\mu}\frac{\mathrm{d}t_\nu}{\mu}
+    $$
+
+### 能量平衡方程与能量定理
+
+- 大气能量转移方式：
+
+    辐射转移：由表面向内大约到 $\tau=1$ 的范围
+
+    对流转移：在 $\tau=1$ 以下的区域，氢、氦部分电离区
+
+    （OBA型 热星，$\tau=1$ 以下仍然是辐射，F及更晚型 冷星，$\tau=1$ 以下是对流）
+
+- 能量平衡方程：
+    $$
+    \int_V\int_\omega \left[\kappa_\nu I_\nu(\tau_\nu,\mu)+\eta_\nu(\tau_\nu)\right]\frac{\mathrm{d}\omega}{4\pi}{\rm d}V=0
+    $$
+
+- 能量定理：
+    $$
+    \frac{\mathrm{d}}{\mathrm{d}z}(\pi F)=0,\quad F=\int_0^\infty F_\nu\,{\rm d}\nu
+    $$
+    $$
+    \pi F=\pi F_{\rm rad}+\pi F_{\rm conv}=\frac{L}{4\pi R^2}=\sigma_{\rm SB}T_{\rm eff}^4
+    $$
+
+### 对流
+
+- 对流运动的 Schwarzschild 判据：
+    $$
+    \frac{\mathrm{d}T}{\mathrm{d}r}=\nabla>\nabla_{\rm ad}=\left(\frac{\mathrm{d}T}{\mathrm{d}r}\right)_{\rm ad}=\frac{\gamma-1}{\gamma}\frac{T}{P}\frac{\mathrm{d}P}{\mathrm{d}r}
+    $$
+
+- 混合长理论：对流元胞在运动过程中保持自己的特性，经过一个特征长度（混合长）之后，就与当地环境完全混合了。
+
+- 混合长理论基本方程组：
+
+    （1）温度梯度给出辐射能流
+    $$
+    \pi F_{\rm rad}=\frac{4ac}{3\bar{\kappa}\rho}\frac{T^4}{H_P}\nabla_{\rm con},\quad \nabla_{\rm con}=\left(\frac{\mathrm{d}\ln T}{\mathrm{d}\ln P}\right)_{\rm con}
+    $$
+    （2）总能流与假定全辐射相同
+    $$
+    \pi F_{\rm rad}+\pi F_{\rm con}=\frac{4ac}{3\bar{\kappa}\rho}\frac{T^4}{H_P}\nabla_{\rm rad},\quad \nabla_{\rm rad}=\left(\frac{\mathrm{d}\ln T}{\mathrm{d}\ln P}\right)_{\rm rad}=\frac{3}{16\pi acG}\frac{\bar{\kappa}L_rP}{M_r T^4}
+    $$
+    现在有三个未知量 $F_{\rm rad},F_{\rm con},\nabla_{\rm con}$
+
+    （3）浮力做功：一半是流体元动能 $\rho\bar{v}^2/2$ ，一半用于推开周围流体，周围流体动能 $\rho\bar{v}^2/2$
+    $$
+    \bar{v}^2=g\delta(\nabla_{\rm con}-\nabla_{\rm e})\frac{l^2}{8H_P}
+    $$
+    未知数增至五个 $F_{\rm rad},F_{\rm con},\nabla_{\rm con},\nabla_{\rm e},\bar{v}$
+
+    （4）$\pi F_{\rm con}=\rho C_PT(g\delta)^{1/2}$ 对流传能
+    $$
+    \pi F_{\rm con}=\rho C_PT(g\delta)^{1/2}\frac{l^2}{4\sqrt{2}}H_P^{-3/2}(\nabla_{\rm con}-\nabla_{\rm e})^{3/2}
+    $$
+    （5）考虑流体元在经过 $l$ 过程由于辐射损失的能量 + 热力学第一定律
+    $$
+    \frac{\nabla_{\rm e}-\nabla_{\rm ad}}{\nabla_{\rm con}-\nabla_{\rm e}}=6ac\frac{T^3}{\bar{\kappa}\rho^2C_P}\frac{1}{l\bar{v}}
+    $$
