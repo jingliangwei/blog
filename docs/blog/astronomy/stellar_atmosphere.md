@@ -246,7 +246,7 @@ luminosity/magnitude v.s. effective temperature/光谱型
 
 - 一般辐射转移方程
     $$
-    \frac{\mathrm{d}I_\nu}{\mathrm{d}s}=\eta_\nu-\kappa_\nu I_\nu
+    \frac{\mathrm{d}I_\nu}{\mathrm{d}s}=\rho\eta_\nu-\rho\kappa_\nu I_\nu
     $$
 
 - 平面平行层：${\rm d}t=-\cos\theta{\rm d}s=-\mu{\rm d}s$ （光程 $s$ 从里向外，几何深度 $t$ 从外向里）
@@ -477,7 +477,7 @@ luminosity/magnitude v.s. effective temperature/光谱型
 
 - 辐射转移方程
     $$
-    \mu\frac{\mathrm{d}I_\nu}{\mathrm{d}z}=-\kappa_\nu I_\nu+\eta_\nu
+    \mu\frac{\mathrm{d}I_\nu}{\mathrm{d}z}=-\rho\kappa_\nu I_\nu+\rho\eta_\nu,\quad {\rm d}\tau_\nu=-\rho\kappa_\nu{\rm d}z
     $$
     $$
     \mu\frac{\mathrm{d}I_\nu}{\mathrm{d}\tau_\nu}=I_\nu-\eta_\nu/\kappa_\nu=I_\nu-S_\nu
@@ -549,3 +549,390 @@ luminosity/magnitude v.s. effective temperature/光谱型
     $$
     \frac{\nabla_{\rm e}-\nabla_{\rm ad}}{\nabla_{\rm con}-\nabla_{\rm e}}=6ac\frac{T^3}{\bar{\kappa}\rho^2C_P}\frac{1}{l\bar{v}}
     $$
+
+## 恒星大气模型
+
+### 基本假设
+
+- 简化假设：
+
+    （1）恒星大气层为平面平行层，在每一层内一切物理和化学性质都是均匀的。
+
+    （2）恒星大气处于稳定状态，不随时间变化。
+
+    （3）大气层处于流体静力学平衡状态，作用在大气层内任意流体元上的力只有引力和辐射压力，忽略磁场、转动和潮汐力的影响
+
+    （4）恒星大气层是辐射平衡的，没有能量产生，满足能量定律。
+
+    （5）大气由氢和氦组成。
+
+- 恒星大气方程组：
+
+    （1）流体静力学平衡方程（这里 $s$ 与光深 $\tau_\nu$ 都是从外向内）
+    $$
+    \frac{\mathrm{d}p_g}{\mathrm{d}\tau_\nu}=\frac{g}{\bar{\kappa_\nu}}-\frac{\mathrm{d}p_{\rm Rad}}{\mathrm{d}\tau_\nu}\quad (\tau_\nu=\int_0^s\kappa_\nu\rho\,{\rm d}s)
+    $$
+
+    （2）辐射转移方程（这里 $s$ 从内向外，而光深 $\tau_\nu$ 是从外向内，${\rm d}\tau_\nu=-\rho\kappa_\nu{\rm d}s$）
+    $$
+    \mu\frac{\mathrm{d}I_\nu}{\mathrm{d}s}=-\rho\kappa_\nu I_\nu+\rho\eta_\nu\quad{\rm or}\quad
+    \mu\frac{\mathrm{d}I_\nu}{\mathrm{d}\tau_\nu}=I_\nu-S_\nu
+    $$
+
+    （3）能量平衡方程
+    $$
+    \pi F=\sigma_{\rm SB}T_{\rm eff}^4
+    $$
+
+    （4）统计平衡方程
+    $$
+    n_i\sum_{j\neq i}^k P_{ij}=\sum_{j\neq i}^k n_j P_{ji}
+    $$
+
+    （5）粒子数守恒方程
+    $$
+    n=n_e+\sum_\alpha\sum_\beta\sum_i n_i^{\alpha\beta}
+    $$
+    $$
+    n X_\alpha=\sum_\beta\sum_i n_i^{\alpha\beta}
+    $$
+
+    （6）电荷数守恒方程
+    $$
+    n_e=\sum_\alpha\sum_\beta \beta\sum_i n_i^{\alpha\beta}
+    $$
+
+    （7）物质函数
+    $$
+    \rho=\rho(P,T,X_i,n_i^{\alpha\beta},\tau_\nu)
+    $$
+    $$
+    \kappa_\nu=\kappa_\nu(P,T,X_i,n_i^{\alpha\beta},\tau_\nu)
+    $$
+    $$
+    \eta_\nu=\eta_\nu(P,T,X_i,n_i^{\alpha\beta},\tau_\nu)
+    $$
+
+    原子束缚-束缚跃迁吸收截面 $a_{ij}^{\alpha\beta}$
+
+    原子自由-束缚跃迁吸收截面 $a_{ik}^{\alpha\beta}$
+    
+    原子自由-自由跃迁吸收截面 $a_{kk}^{\alpha\beta}$
+
+    自由电子散射截面 $a_e$
+
+- 边界条件：
+
+    （1）在恒星大气表面：向内辐射为零
+    $$
+    P_g|_{\tau_\nu=0}=0,\quad I_\nu(\tau_\nu=0,\mu\in[-1,0])=0
+    $$
+
+    （2）在恒星大气层底层：来自底部的辐射被吸收为零
+    $$
+    \lim_{\tau_\nu\rightarrow\infty}I_\nu(\tau_\nu,\mu){\rm e}^{-\tau_\nu/\mu}=0,\quad \mu\in[0,1]
+    $$
+
+- 给定 $g,X_i,T_{\rm eff}$ 求解 $T(\tau),P(\tau),\rho(\tau),\kappa_\nu(\tau),\eta_\nu(\tau),\pi F(\tau)$
+
+### 灰大气模型
+
+- 基本假设：
+
+    （1）不透明度与频率无关 $\kappa_\nu=\bar{\kappa}$
+
+    （2）热动平衡状态
+    $$
+    S_\nu(\tau)=\frac{\eta_\nu}{\kappa_\nu}=B_\nu[T(\tau)]=\frac{2h\nu^3}{c^2}\frac{1}{\mathrm{e}^{h\nu/kT}-1}
+    $$
+
+- 辐射转移方程的通解
+    $$
+    \frac{\mathrm{d}}{\mathrm{d}\tau}\left(I{\rm e}^{-\tau/\mu}\right)=-\frac{1}{\mu}S{\rm e}^{-\tau/\mu}
+    $$
+    $$
+    I(\tau_1,\mu)=I(\tau_2,\mu){\rm e}^{-(\tau_2-\tau_1)/\mu}+\int_{\tau_1}^{\tau_2}S(t){\rm e}^{-(t-\tau_1)/\mu}\frac{\mathrm{d}t}{\mu}
+    $$
+
+    向外辐射 $\mu\ge0$ + 底部边界条件 $\tau_2\rightarrow\infty$
+    $$
+    I(\tau,\mu)=\lim_{\tau_2\rightarrow\infty}I(\tau_2,\mu){\rm e}^{-(\tau_2-\tau)/\mu}+\int_\tau^\infty S(t){\rm e}^{-(t-\tau)/\mu}\frac{\mathrm{d}t}{\mu}
+    $$
+    $$
+    I(\tau,\mu)=\int_\tau^\infty S(t){\rm e}^{-(t-\tau)/\mu}\frac{\mathrm{d}t}{\mu},\quad \mu\in[0,1]\tag{A}
+    $$
+
+    向内辐射 $\mu\le0$ + 外层边界条件 $\tau_2=0$
+    $$
+    I(\tau,\mu)=I(0,\mu){\rm e}^{\tau/\mu}+\int_\tau^0 S(t){\rm e}^{-(t-\tau)/\mu}\frac{\mathrm{d}t}{\mu}
+    $$
+    $$
+    I(\tau,\mu)=-\int_0^\tau S(t){\rm e}^{-(t-\tau)/\mu}\frac{\mathrm{d}t}{\mu},\quad \mu\in[-1,0]\tag{B}
+    $$
+
+#### 辐射矩
+
+- 平均辐射强度
+    $$
+    J(\tau)=\frac{1}{2}\int_{-1}^1 I(\tau,\mu)\,{\rm d}\mu
+    $$
+    $$
+    J(\tau)=\frac{1}{2}\int_0^\infty S(t) E_1(|t-\tau|)\,{\rm d}t
+    $$
+    称为史瓦西方程，这里 $n$ 阶指数积分
+    $$
+    E_n(x)\equiv\int_1^\infty {\rm e}^{-xt}\frac{\mathrm{d}t}{t^n}=x^{n-1}\int_x^\infty \frac{\mathrm{e}^{-t}\mathrm{d}t}{t^n}
+    $$
+
+- 辐射流
+    $$
+    F(\tau)=2\int_{-1}^1 I(\tau,\mu)\mu\,{\rm d}\mu
+    $$
+    $$
+    F(\tau)=2\int_{\tau}^\infty S(t)E_2(t-\tau)\,{\rm d}t - 2\int_0^\tau S(t)E_2(\tau-t)\,{\rm d}t
+    $$
+    称为 Milne 方程
+
+- $K$ 积分
+    $$
+    K(\tau)=\frac{1}{2}\int_{-1}^1 I(\tau,\mu)\mu^2\,{\rm d}\mu
+    $$
+    $$
+    K(\tau)=\frac{1}{2}\int_0^\infty S(t)E_3(|t-\tau|)\,{\rm d}t
+    $$
+
+- 指数积分和积分算符
+
+    1. 指数积分
+    $$
+    E_n(x)\equiv\int_1^\infty {\rm e}^{-xt}\frac{\mathrm{d}t}{t^n}=x^{n-1}\int_x^\infty \frac{\mathrm{e}^{-t}\mathrm{d}t}{t^n}
+    $$
+    $$
+    \frac{\mathrm{d}E_n(x)}{\mathrm{d}x}=-E_{n-1}(x)
+    $$
+    $$
+    nE_{n+1}(x)={\rm e}^{-x}-xE_n(x)
+    $$
+
+    2. 积分算符
+    $$
+    L_\tau[f(t)]=\frac{1}{2}\int_0^\infty f(t)E_1(|t-\tau|)\,{\rm d}t
+    $$
+    $$
+    \Phi_\tau[f(t)]=2\int_\tau^\infty f(t)E_2(t-\tau)\,{\rm d}t - 2\int_0^\tau f(t)E_2(\tau-t)\,{\rm d}t
+    $$
+    $$
+    X_\tau[f(t)]=\frac{1}{2}\int_0^\infty f(t)E_3(|t-\tau|)\,{\rm d}t
+    $$
+
+- 零阶辐射场矩（平均辐射强度）
+    $$
+    J_\nu=\frac{1}{2}\int_{-1}^1 I_\nu\,{\rm d}\mu
+    $$
+    一阶辐射场矩（Eddington 辐射流）
+    $$
+    H_\nu=\frac{1}{2}\int_{-1}^1 I_\nu\mu\,{\rm d}\mu\left(=\frac{1}{4}F_\nu\right)
+    $$
+    二阶辐射场矩（$K$ 积分）
+    $$
+    K_\nu=\frac{1}{2}\int_{-1}^1 I_\nu\mu^2\,{\rm d}\mu
+    $$
+
+#### $\tau\gg1$ 辐射转移方程渐进式
+
+把 $I_\nu$ 展开为 $\mu$ 的级数
+$$
+I_\nu(\mu)=I_{\nu,0}+I_{\nu,1}\mu+I_{\nu,2}\mu^2+\cdots
+$$
+
+代入辐射转移方程 $\mu\dfrac{\mathrm{d}I_\nu}{\mathrm{d}\tau_\nu}=I_\nu-S_\nu$ 得
+$$
+\sum_{n=0}^\infty \mu^{n+1}\frac{\mathrm{d}I_{\nu,n}}{\mathrm{d}\tau_\nu}=\sum_{n=0}^\infty I_{\nu,n}\mu^n-B_\nu(\tau_\nu)
+$$
+
+对比各阶 $\mu$ 系数有
+$$
+I_\nu(\mu)=B_\nu+\mu\frac{\mathrm{d}B_\nu}{\mathrm{d}\tau_\nu}+\mu^2\frac{\mathrm{d}^2 B_\nu}{\mathrm{d}\tau_\nu^2}+\cdots=\sum_{n=0}^\infty \mu^n\frac{\mathrm{d}^n B_\nu}{\mathrm{d}\tau_\nu^n}
+$$
+
+进而可以给出各阶矩 $J_\nu,H_\nu,K_\nu$ 的表达式，
+利用 $H_\nu=\dfrac{1}{4}F_\nu$ 给出 $F$ 的辐射转移方程。
+
+- Eddington 近似：在 $\tau\gg 1$ 时，$J_\nu=3K_\nu$
+
+#### 灰大气情况
+
+- 辐射转移方程
+    $$
+    \mu\frac{\mathrm{d}I}{\mathrm{d}\tau}=I-S
+    $$
+- 能量平衡方程 $J=S$
+- LTE 状态 $S=B=\dfrac{\sigma_{\rm SB}T^4(\tau)}{\pi}$
+- 对辐射转移方程分别求零阶矩和一阶矩可以给出（在大气深层 $\tau\gg 1$）
+    $$
+    J(\tau)=\frac{3}{4}F\cdot\tau
+    $$
+    在靠近大气表层，用 Hopf 函数 $q(\tau)$ 近似
+    $$
+    J(\tau)=\frac{3}{4}F\cdot[\tau+q(\tau)]
+    $$
+
+#### 灰大气近似解
+
+Eddington 假设 Hopf 函数为常数 $q(\tau)=C=const$
+
+利用上边界条件 $F^+(\tau=0)=2\int_0^1 I(\tau=0,\mu)\mu\,{\rm d}\mu=F$ 给出
+
+$$
+J(\tau)=\frac{3}{4}F\cdot\left(\tau+\frac{2}{3}\right)
+$$
+
+#### 灰大气温度分布
+
+$$
+\frac{\sigma_{\rm SB}T^4(\tau)}{\pi}=B=S=J=\frac{3}{4}F\cdot\left(\tau+\frac{2}{3}\right)
+$$
+$$
+\pi F=\sigma_{\rm SB}T_{\rm eff}^4
+$$
+$$
+\Rightarrow T^4(\tau)=\frac{3}{4}T_{\rm eff}^4\cdot\left(\tau+\frac{2}{3}\right)
+$$
+
+可以看到在 $\tau=2/3$ 时，$T(\tau)=T_{\rm eff}$
+
+#### 应用
+
+- 解释太阳临边昏暗现象：
+
+    太阳圆面中心的光度最大，越靠近边缘越暗。
+
+    使用 Eddington 近似解
+    $$
+    I(\tau=0,\mu)=\frac{3}{4}F\cdot\left(\mu+\frac{2}{3}\right)
+    $$
+    太阳圆面中心 $\mu=1$ ，边缘 $\mu\rightarrow0$ ，辐射强度比值
+    $$
+    \frac{I(\tau=0,\mu)}{I(\tau=0,\mu=1)}=\frac{3}{5}\left(\mu+\frac{2}{3}\right)
+    $$
+
+- 处理非灰大气：
+    
+    平均不透明度
+    $$
+    \bar{\kappa}_F=\frac{\int_0^\infty \kappa_\nu F_\nu\,{\rm d}\nu}{\int_0^\infty F_\nu\,{\rm d}\nu}
+    $$
+
+    Rosseland 平均不透明度
+    $$
+    \frac{1}{\bar{\kappa}_R}=\frac{\int_0^\infty \frac{1}{\kappa_\nu}\frac{\partial B_\nu}{\partial T}\,{\rm d}\nu}{\int_0^\infty \frac{\partial B_\nu}{\partial T}\,{\rm d}\nu}
+    $$
+
+    Planck 平均不透明度
+    $$
+    \bar{\kappa}_p=\frac{\int_0^\infty \kappa_\nu B_\nu\,{\rm d}\nu}{\int_0^\infty B_\nu\,{\rm d}\nu}
+    $$
+
+### LTE 大气模型
+
+- 特点：
+
+    （1）$\kappa_\nu\neq\bar{\kappa}$，需要计算 $\kappa_\nu$, $\eta_\nu$ ，关键是计算 $n_i^{\alpha\beta},n_i^{*\alpha\beta},n_e$, $T$
+
+    （2）处于热动平衡 $n_i^{\alpha\beta}=n_i^{*\alpha\beta}$
+
+    （3）求解 流体静力学平衡方程、能量方程、粒子数守恒和电荷守恒方程、Saha 公式
+
+- 基本方程组：
+
+    （1）流体静力学平衡方程
+    $$
+    \frac{\mathrm{d}p_g}{\mathrm{d}z}+\frac{\mathrm{d}}{\mathrm{d}z}\frac{1}{c}\iint I_\nu\mu^2\,{\rm d}\omega{\rm d}\nu=-g\rho
+    $$
+
+    （2）辐射转移方程
+    $$
+    \mu\frac{\mathrm{d}I_\nu}{\mathrm{d}\tau_\nu}=I_\nu-S_\nu
+    $$
+
+    （3）能量定理
+    $$
+    \pi F=\sigma T_{\rm eff}^4={\rm const}
+    $$
+
+    （4）粒子数守恒方程
+    $$
+    n=n_e+\sum_\alpha\sum_\beta\sum_i n_i^{\alpha\beta}
+    $$
+    $$
+    nX_\alpha=\sum_\beta\sum_i n_I^{\alpha\beta}
+    $$
+
+    （5）电荷守恒方程
+    $$
+    n_e=\sum_\alpha\sum_\beta\beta\sum_i n_i^{\alpha\beta}
+    $$
+
+    （6）Saha 公式
+    $$
+    n_i^{\alpha\beta}=n_e n_k^{\alpha,\beta+1}\left(\frac{h^2}{2\pi mkT}\right)^{3/2}\frac{1}{2}\frac{g_i^{\alpha\beta}}{g_k^{\alpha,\beta+1}}{\rm e}^{\chi_{ik}^{\alpha\beta}/kT}
+    $$
+
+    给定 $g,X_i,T_{\rm eff}$ 求解 $T(\tau),P(\tau),\rho(\tau),\kappa_\nu(\tau),\eta_\nu(\tau),\pi F(\tau)$
+
+- 具体求解步骤： 输入参数 $g,X_i,T_{\rm eff}$
+
+    （1）假定温度分布 $T(\bar{\tau})$，例如灰大气温度分布。
+    利用这个温度求解流体静力平衡方程，得到大气压强分布。
+    利用温度和压强分布，可以计算不透明度和光深的分布，即有 $P(\bar{\tau}),T(\bar{\tau}),\kappa_\nu(\bar{\tau}),\tau_\nu(\bar{\tau})$
+
+    （2）利用上面结果解辐射转移方程，得到总辐射流 $\pi F(\bar{\tau})$
+
+    （3）这个总辐射流一般还不满足能量定理 $\pi F=\sigma T_{\rm eff}^4$ 的要求，
+    原因是第一步采用的温度分布不够准确。对假设温度进行改正 $\Delta T(\bar{\tau})$
+
+    （4）用改正后的温度分布 $T(\bar{\tau})-\Delta T(\bar{\tau})$ 重复（1）-（3）步，
+    反复迭代直到能量定律的误差小于允许值。
+
+#### 谱线覆盖效应
+
+Line-Blanketing Effect
+
+连续谱中夹杂着吸收线。
+
+- 谱线覆盖效应主要有三个方面效应：
+
+    （1）阻塞效应：吸收线能量流被阻塞
+
+    （2）底部变热效应：能量流被阻塞 $\xrightarrow{\text{总能量流为常数}}$ 调整大气温度分布 $\rightarrow$ 内层温度升高
+
+    （3）表面变冷效应：表面体积元满足吸收=发射 $\xrightarrow{\text{吸收线存在}}$ 表面体积元从内部吸收到的能量减小 $\xrightarrow{\text{吸收=发射，发射正比温度}}$ 表面体积元温度降低
+
+- 如何将线吸收系数加入总吸收系数：直接计算法、统计法
+
+#### 实测
+
+- 有效温度 $T_{\rm eff}$ 的确定：
+
+    （1）绝对流量法
+
+    （2）帕邢连续谱
+
+    （3）巴尔末跳变
+
+    （4）色指标法
+
+- 表面重力 $g$ 的确定：
+
+    （1）连续谱方法
+
+    （2）丰度比较法
+
+    （3）利用伊巴谷数据
+
+- 金属丰度 $X_i$ 的确定：
+
+    （1）测光指数 (U-B)
+
+    （2）窄带测光 (uvby)
+
