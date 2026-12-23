@@ -60,6 +60,7 @@ export const sidebar: DefaultTheme.Config['sidebar'] = {
       { text: '高能天体物理', link: '/blog/astronomy/high_energy_astrophysics'},
       { text: '空间天文探测技术', link: '/blog/astronomy/space_exploration'},
       { text: '恒星大气', link: '/blog/astronomy/stellar_atmosphere'},
+      { text: '太阳物理', link: '/blog/astronomy/solar_physics'},
     ]
   },
   {
