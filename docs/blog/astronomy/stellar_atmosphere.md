@@ -936,3 +936,191 @@ Line-Blanketing Effect
 
     （2）窄带测光 (uvby)
 
+## 谱线理论及其应用
+
+### 谱线基本知识
+
+- 光谱：
+
+    1. 发射光谱：
+
+        (1) 连续光谱
+
+        (2) 明线光谱/原子光谱
+    
+    2. 吸收光谱
+
+### 恒星光谱中的谱线
+
+- 发射线、吸收线
+
+- Information that can be gleaned from spectral lines:
+    - Chemical composition
+    - Temperature
+    - Radial velocity
+
+- Examples:
+    - The Sun's photosphere: Fraunhofer lines (absorption lines) $\Rightarrow$ surface gas colder
+    - The Sun's corona: X-ray emission lines $\Rightarrow$ hot plasma hovering above surface
+    - Protoplanetary disks: emission lines $\Rightarrow$ surface layers of the disk warmer than the interior
+
+### 谱线轮廓与等值宽度
+
+- 谱线轮廓 $A_\nu$
+    $$
+    A_\nu\equiv\frac{F_\nu}{F_c}
+    $$
+    谱线深度 $R_\nu$
+    $$
+    R_\nu\equiv\frac{F_c-F_\nu}{F_c}=1-A_\nu
+    $$
+
+    线心 (core) ：靠近中心波长的区域
+
+    线翼 (wings) ：连接连续谱的两羽
+
+- 等值宽度：
+
+    以连续光谱背景强度为单位，取长为一个单位强度的矩形，令其面积等于谱线所占的面积
+    $$
+    W_\nu=\int_0^\infty R_\nu\,{\rm d}\nu
+    $$
+    则矩形的宽就是等值宽度。
+
+- 半峰全宽 (Full Width at Half Maximum, FWHM)
+
+### 线吸收系数
+
+- 线吸收系数 $l_\nu \Phi_\nu$
+
+    $l_\nu$ 代表谱线强度
+
+    $\Phi_\nu$ 代表谱线轮廓
+
+- 谱线致宽机制：
+
+    （1）自然宽度/辐射阻尼：激发态的寿命
+
+    （2）Doppler 效应：热运动+微观湍流
+
+    （3）压强致宽：粒子碰撞或能级扰动
+
+    （4）其他：宏观湍流/物质运动、恒星转动、Zeemam 分裂/磁场、仪器
+
+#### 辐射阻尼轮廓
+
+自然宽度 / radiative damping / Lorentzian 轮廓
+
+束缚-束缚跃迁产生
+
+- Lorentzian 轮廓（线心频率 $\nu_0$）
+    $$
+    \varphi_\nu=\frac{\gamma/4\pi^2}{(\nu-\nu_0)^2+(\gamma/4\pi)^2}
+    $$
+
+#### Doppler 轮廓
+
+多普勒展宽
+
+热运动+微观湍流 产生
+
+- Gaussian profile
+    $$
+    \varphi_\nu=\frac{1}{\Delta\nu_D\sqrt{\pi}}{\rm e}^{-[(\nu-\nu_0)/\Delta\nu_D]^2}
+    $$
+    Doppler 宽度 （由热运动最概然速度 $v_0$ 和微观湍流速度 $\xi_t$ 产生）
+    $$
+    \Delta\nu_D=\nu_0\frac{\sqrt{v_0^2+\xi_t^2}}{c}
+    $$
+
+- Voigt 轮廓：Lorentzian 和 Gaussian 轮廓相结合，大多数恒星的真实谱线轮廓
+
+#### 压力致宽
+
+原子的能级原本是
+$$
+\Delta E=\frac{a}{r^n}
+$$
+由于原子与其他扰动粒子作用，能级变化
+$$
+\Delta \nu=\frac{C_n}{r^n}
+$$
+
+| $n$ | 作用类型 | 受影响谱线 | 典型扰动粒子 |
+|:---|:---|:---|:---|
+| $2$ | 线性 Stark 效应 | H 线 | 质子、电子 |
+| $4$ | 二次 Stark 效应 | 热星大部分谱线 | 电子 |
+| $6$ | van der Waals 效应 | 冷星大部分谱线 | 中性氢 |
+
+统计形成 Lorentzian 轮廓
+$$
+\varphi_\nu=\frac{\gamma_n/4\pi^2}{(\nu-\nu_0)^2+(\gamma_n/4\pi)^2}
+$$
+碰撞越频繁，压强/密度越大，$\gamma_n$ 越大，线越宽。
+
+#### 外部谱线致宽效应
+
+- 宏观湍流：
+
+    宏观湍流是比原子尺度大而比恒星尺度小的气体运动（比如太阳米粒组织）
+
+    气体湍流元带着光子宏观运动，产生多普勒效应，移动谱线，强度不变
+
+- 恒星自转：
+
+    恒星自转产生的多普勒效应
+
+#### 总吸收轮廓
+
+- Voigt 轮廓 = Gaussian profile 与 Lorentzian profile 卷积
+    $$
+    \varphi_\nu=\varphi_{\nu,G}*\varphi_{\nu,L}=\frac{1}{\sqrt{\pi}\Delta\nu_D}\frac{a}{\pi}\int_{-\infty}^\infty \frac{\mathrm{e}^{-u_1^2}}{(u-u_1)^2+a^2}\,{\rm d}u_1
+    $$
+    定义 Hjerting 函数
+    $$
+    H(u,a)=\frac{a}{\pi}\int_{-\infty}^\infty \frac{\mathrm{e}^{-u_1^2}}{(u-u_1)^2+a^2}\,{\rm d}u_1
+    $$
+    阻尼参数 $a=\dfrac{\gamma}{4\pi\Delta\nu_D}$ ，变量 $u=\dfrac{\Delta\nu}{\Delta\nu_D}$, $u_1=\dfrac{\Delta\nu_1}{\Delta\nu_D}$
+    $$
+    \varphi_\nu=\frac{1}{\sqrt{\pi}\Delta\nu_D}H(u,a)
+    $$
+
+- Hjerting 函数性质：
+
+    （1）当 $u\ll 1$ ，即谱线中心部分为高斯轮廓
+    $$
+    H(u,a)\approx \frac{a}{\pi}{\rm e}^{-u^2}\int_{-\infty}^\infty \frac{\mathrm{d}u_1}{(u-u_1)^2+a^2}={\rm e}^{-u^2}
+    $$
+
+    （2）当 $u\gg 1$ ，即谱线两翼部分为洛仑兹轮廓
+    $$
+    H(u,a)\approx \frac{a}{\pi}\frac{1}{u^2}\int_{-\infty}^\infty {\rm e}^{-u_1^2}\,{\rm d}u_1=\frac{a}{\sqrt{\pi}}\frac{1}{u^2}
+    $$
+
+### 恒星参数与谱线强度
+
+- 谱线的辐射转移方程
+    $$
+    \mu\frac{\mathrm{d}I_\nu}{\mathrm{d}\tau_\nu}=I_\nu-S_\nu
+    $$
+    这里 ${\rm d}\tau_\nu=(l_\nu\Phi_\nu+\kappa_\nu)\rho\,{\rm d}x$
+
+    谱线和连续谱的源函数分别为
+    $$
+    S_l\equiv\frac{\eta_\nu^l}{l_\nu\Phi_\nu},\quad S_c\equiv\frac{\eta_\nu^c}{\kappa_\nu}
+    $$
+    总的源函数
+    $$
+    S_\nu=\frac{\eta_\nu^l+\eta_\nu^c}{l_\nu\Phi_\nu+\kappa_\nu}=\frac{l_\nu\Phi_\nu S_l+\kappa_\nu S_c}{l_\nu\Phi_\nu+\kappa_\nu}
+    $$
+
+- 谱线的源函数，采用灰大气的 Eddington 近似
+    $$
+    S_\nu(\tau_\nu)=\frac{3}{4}\frac{F}{\pi}\left(\tau_\nu+\frac{2}{3}\right)
+    $$
+    取特定光深 $\tau_1=(4\pi-2)/3$ 有 $S_\nu(\tau_1)=F$
+
+    （1）在一条谱线轮廓中，越靠近线心，线吸收系数 $l_\nu\Phi_\nu$ 越大
+    
+    （2）在线心附近辐射代表大气表层，在相同光深 $\tau_1$ 下，移向线翼，对应越来越深的大气层。
+
