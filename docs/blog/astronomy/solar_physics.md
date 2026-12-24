@@ -311,3 +311,246 @@
 
     （4）粒子模拟
 
+## 单粒子轨道理论
+
+不考虑带电粒子之间的相互作用，也不考虑粒子对电磁场的影响，只考虑单个粒子在电磁场中的运动。
+
+- 回旋运动（垂直磁场平面）：
+
+    质量 $m$ 电荷 $q$ 的粒子，磁场 $B$ 中运动
+    $$
+    m\frac{\mathrm{d}\vec{v}}{\mathrm{d}t}=q\vec{v}\times\vec{B}
+    $$
+    回旋频率 $\omega_c=qB/m$
+
+    回旋周期 $T=2\pi/\omega_c$
+
+    回旋半径 $r_c=mv_\perp/qB$
+
+    回旋方向满足抗磁性
+
+- 磁矩 $\vec{\mu}$
+    $$
+    \vec{\mu}=I\pi r_c^2\vec{n}=\frac{q}{T}\pi r_c^2\cdot -\frac{\vec{B}}{B}=-\frac{W_\perp}{B}\frac{\vec{B}}{B}
+    $$
+    这里垂直磁场方向运动动能 $W_\perp=\dfrac{1}{2}mv_\perp^2$
+
+- 漂移近似：
+
+    当磁场的变化很小或者电场很弱，粒子运动与螺旋运动轨道偏离不大，可以把粒子运动近似为‘粒子绕回旋中心的回旋运动’+‘回旋中心的漂移’
+
+    1. 电场引起的漂移：
+
+        假定存在小横向电场 $E$ 与磁场垂直
+        $$
+        m\frac{\mathrm{d}\vec{v}_\perp}{\mathrm{d}t}=q(\vec{v}_\perp\times\vec{B})+q\vec{E}
+        $$
+        做速度伽利略变换 $\vec{v}_\perp=\vec{v}'_\perp+\vec{v}_D$ 分解为回旋运动和漂移运动部分
+        $$
+        \begin{aligned}
+            m\frac{\mathrm{d}\vec{v}'_\perp}{\mathrm{d}t}&=q(\vec{v}'_\perp\times\vec{B}) \\
+            m\frac{\mathrm{d}\vec{v}_D}{\mathrm{d}t}&=q(\vec{v}_D\times\vec{B})+q\vec{E}
+        \end{aligned}
+        $$
+        对于 $\vec{v}_D$ 方程，有意义的只有常数特解
+        $$
+        q(\vec{v}_D\times\vec{B})+q\vec{E}=0\Rightarrow \vec{v}_D=\frac{\vec{E}\times\vec{B}}{B^2}
+        $$
+
+        若电场不是横向的，即有平行磁场的电场分量，则粒子运动可以分为三部分：垂直磁场的回旋运动 + 回旋中心漂移 + 平行磁场的加速运动
+
+        若垂直磁场的不是电场力，而是其他力 $\vec{F}$ ，把上面公式 $q\vec{E}$ 用 $\vec{F}$ 代替即可。
+    
+    2. 磁场梯度引起的漂移：
+
+        假定磁场沿 $z$ 轴 $\vec{B}=B_z\hat{e}_z$，在 $y$ 轴方向有梯度
+        $$
+        \nabla B_z=\frac{\partial B_z}{\partial y}\hat{e}_y
+        $$
+        运动方程
+        $$
+        m\frac{\mathrm{d}\vec{v}}{\mathrm{d}t}=q\vec{v}\times\vec{B}(r)
+        $$
+        把磁场在回旋中心处展开，保留一阶小量 $\vec{B}\approx\vec{B}_0+(\vec{r}_c\cdot\nabla)\vec{B}_0$ ，回旋中心处的磁场为 $\vec{B}_0$，
+        做速度分解 $\vec{v}=\vec{v}_0+\vec{v}_D$
+        $$
+        m\frac{\mathrm{d}\vec{v}_0}{\mathrm{d}t}=q(\vec{v}_0\times\vec{B}_0)+q(\vec{v}_D\times\vec{B}_0)+q\vec{v}_0\times[(\vec{r}_c\cdot\nabla)\vec{B}_0]
+        + \underbrace{q\vec{v}_D\times[(\vec{r}_c\cdot\nabla)\vec{B}_0]}_{\text{二阶小量}}
+        $$
+        在一个回旋周期中取平均， $\langle \vec{v}_0\rangle=0,\langle\vec{r}_c\rangle=0$
+        $$
+        0=0+q\vec{v}_D\times\vec{B}_0+q\langle\vec{v}_0\times(\vec{r}_c\cdot\nabla)\vec{B}_0\rangle
+        $$
+        通过矢量运算给出磁场梯度漂移公式
+        $$
+        \vec{v}_D=\frac{W_\perp}{qB^3}\vec{B}\times\nabla B=\frac{(-\mu\nabla B)\times\vec{B}}{qB^2}=\frac{\vec{F}\times\vec{B}}{qB^2}
+        $$
+
+        等效力 $\vec{F}=-\mu\nabla B$ 为磁矩在不均匀磁场受到排斥力，从强磁场推向弱磁场区域。
+
+    3. 磁场曲率引起的漂移：
+
+        假设一条磁场线有轻微弯曲，曲率半径 $R\gg r_c$ ，并且满足磁场缓慢变化条件 $|\vec{r}_c\cdot\nabla\vec{B}|\ll B$ ，使用漂移近似。
+
+        以曲率中心为原点，带电粒子受到一个离心力 $\vec{F}=\dfrac{mv_\parallel}{R^2}\vec{R}$ ，漂移速度为
+        $$
+        \vec{v}_D=\frac{\vec{F}\times\vec{B}}{qB^2}
+        =\frac{mv_\parallel^2}{qB^2 R^2}\vec{R}\times\vec{B}
+        =\frac{2W_\parallel}{qB^2 R^2}\vec{R}\times\vec{B}
+        $$
+
+        通过矢量计算可以给出曲率半径
+        $$
+        -\frac{\vec{R}}{R^2}=\frac{\vec{n}}{R}=\left(\frac{\vec{B}}{B}\cdot\nabla\right)\frac{\vec{B}}{B}
+        $$
+
+        于是漂移速度为
+        $$
+        \vec{v}_D=\frac{2W_\parallel}{qB^2}\vec{B}\times\left(\frac{\vec{B}}{B}\cdot\nabla\right)\frac{\vec{B}}{B}
+        $$
+
+        假设粒子位置无电流，磁场旋度为零，利用矢量公式 $(\vec{b}\cdot\nabla)\vec{b}=\dfrac{\nabla(\vec{b}\cdot\vec{b})}{2}-\vec{b}\times(\nabla\times\vec{b})$
+        $$
+        \left(\frac{\vec{B}}{B}\cdot\nabla\right)\frac{\vec{B}}{B}=\frac{1}{B^2}(\vec{B}\cdot\nabla)\vec{B}
+        =\frac{1}{B^2}\frac{\nabla(B^2)}{2}=\frac{\nabla B}{B}
+        $$
+
+        漂移速度简化为
+        $$
+        \vec{v}_D=\frac{2W_\parallel}{qB^3}\vec{B}\times\nabla B
+        $$
+    
+    通常，磁力线弯曲时也存在磁场梯度，因子粒子总漂移 = 梯度漂移 + 曲率漂移
+    $$
+    \vec{v}_D=\frac{W_\perp+2W_\parallel}{qB^3}\vec{B}\times\nabla B
+    $$
+
+- 浸渐不变量 (adiabatic invariant) ：
+
+    当某些参数变化足够缓慢，有些物理量是近似的运动常量（守恒量），称为浸渐不变量。
+
+    1. 地磁场有三种周期性运动：
+
+        进动 drift motion around the Earth
+
+        弹跳 bounce motion along the field line
+
+        回旋 gyro motion along the field line
+    
+    2. 磁矩不变量（横向不变量） $\mu=W_\perp/B$ （横向 $\perp$ 指与磁场垂直）
+
+        1. 磁场随空间缓慢变化时，磁矩是浸渐不变量。证明：
+
+            $$
+            |\vec{r}_c\cdot\nabla\vec{B}|\ge B
+            $$
+            取柱坐标，记磁场 $\vec{B}=(B_r,0,B_z)$ ，速度 $\vec{v}=(0,v_\theta,v_z)$ ，纵向 $(\parallel)$ 受到洛伦兹力
+            $$
+            F_\parallel=-qv_\theta B_r
+            $$
+            由磁场无散度
+            $$
+            \nabla\cdot\vec{B}=0\Rightarrow \frac{1}{r}\frac{\partial}{\partial r}(rB_r)+\frac{\partial B_z}{\partial z}=0
+            $$
+            由缓慢变化条件，在回旋半径内 $\dfrac{\partial B_z}{\partial z}=\dfrac{\partial B}{\partial z}\sim{\rm const}$
+            $$
+            \int_0^{r_c}\frac{\partial}{\partial r}(rB_r)\,{\rm d}r=-\int_0^{r_c}\frac{\partial B_z}{\partial z}r\,{\rm d}r=\frac{\partial B}{\partial z}\int_0^{r_c}r\,{\rm d}r
+            $$
+            $$
+            \Rightarrow B_r=-\frac{r_c}{2}\frac{\partial B}{\partial z}
+            $$
+            对于正电荷 $v_\theta=-v_\perp$ ，负电荷 $v_\theta=v_\perp$ ，纵向洛伦兹力
+            $$
+            F_\parallel=-qv_\theta B_r=-\frac{mv_\perp^2}{2B}\frac{\partial B}{\partial z}=-\frac{W_\perp}{B}\frac{\partial B}{\partial z}=-\mu\frac{\partial B}{\partial z}
+            $$
+            纵向动能变化率
+            $$
+            \frac{\mathrm{d}W_\parallel}{\mathrm{d}t}=F_\parallel v_\parallel=-\mu\frac{\partial B}{\partial z}\frac{\partial z}{\partial t}=-\mu\frac{\mathrm{d}B}{\mathrm{d}t}
+            $$
+            而横向动能变化率
+            $$
+            \frac{\mathrm{d}W_\perp}{\mathrm{d}t}=\frac{\mathrm{d}}{\mathrm{d}t}(\mu B)=B\frac{\mathrm{d}\mu}{\mathrm{d}t}+\mu\frac{\mathrm{d}B}{\mathrm{d}t}
+            $$
+            总动能守恒给出
+            $$
+            \frac{\mathrm{d}W}{\mathrm{d}t}=\frac{\mathrm{d}W_\parallel}{\mathrm{d}t}+\frac{\mathrm{d}W_\perp}{\mathrm{d}t}=B\frac{\mathrm{d}\mu}{\mathrm{d}t}=0
+            $$
+            $$
+            \Rightarrow \frac{\mathrm{d}\mu}{\mathrm{d}t}=0
+            $$
+        
+        2. 磁场随时间缓慢变化时，磁矩是浸渐不变量。证明：
+
+            变化磁场产生涡旋电场
+            $$
+            \nabla\times\vec{E}=-\frac{\partial B}{\partial t}
+            $$
+            粒子在一个回旋周期内受电场加速，增加的横向动能为
+            $$
+            \Delta W_\perp=q\oint\vec{E}\cdot{\rm d}\vec{l}=q\int\nabla\times\vec{E}\cdot\vec{n}\,{\rm d}S=q\int-\frac{\partial \vec{B}}{\partial t}\cdot\vec{n}\,{\rm d}S=|q|\frac{\partial B}{\partial t}\pi r_c^2
+            $$
+            一个回旋周期内磁场增量
+            $$
+            \Delta B\simeq\frac{\partial B}{\partial t}\frac{2\pi}{\omega_c}=\frac{\partial B}{\partial t}\frac{2\pi r_c}{v_\perp}
+            $$
+            故
+            $$
+            \Delta W_\perp=|q|\frac{\Delta B v_\perp}{2\pi r_c}\pi r_c^2=\frac{W_\perp}{B}\Delta B
+            $$
+            $$
+            \Rightarrow B\Delta W_\perp-W_\perp\Delta B=0\Rightarrow \Delta \left(\frac{W_\perp}{B}\right)=0\Rightarrow\Delta \mu=0
+            $$
+
+    3. 磁镜约束原理
+
+        总动能守恒 + 磁矩守恒
+
+        $$
+        \mu=\frac{W_\perp}{B}=\frac{\dfrac{1}{2}m v_0^2\sin^2\theta_0}{B_0}=\frac{\dfrac{1}{2}m v_M^2\sin^2\theta_M}{B_M}={\rm const}
+        $$
+        这里 $\theta_0$ 是初始速度与轴的夹角 $\tan\theta_0=v_{0\perp}/v_{0\parallel}$
+
+        反射临界，$v_\parallel=0\Leftrightarrow \theta_M=\pi/2$
+        $$
+        \sin\theta_c=\sqrt{\frac{B_0}{B_M}}=\sqrt{\frac{1}{\eta}}
+        $$
+        磁镜比 $\eta=B_M/B_0$
+
+        投射角 $\theta_0>\theta_c$ 粒子被约束在两磁镜内；
+
+        投射角 $\theta_0<\theta_c$ 粒子穿过磁镜逃逸（逸出锥）
+
+    4. 纵向不变量 $J$
+
+        当两个磁镜缓慢运动，满足磁场缓慢变化条件
+        $$
+        \left|\tau_b\frac{\partial B}{\partial t}\right|\le B
+        $$
+        $\tau_b$ 代表粒子在磁镜间来回运动的周期，则纵向作用积分
+        $$
+        J=\oint mv_\parallel\,{\rm d}z
+        $$
+        是浸渐不变量。
+
+        证明：
+
+        对 $J$ 求时间全微分
+        $$
+        \begin{aligned}
+        \frac{\mathrm{d}J}{\mathrm{d}t}&=2\frac{\mathrm{d}}{\mathrm{d}t}\int_{z_1}^{z_2}mv_\parallel\,{\rm d}z \\
+        &=2[mv_\parallel]_{z_2}\frac{\mathrm{d}z_2}{\mathrm{d}t}-2[mv_\parallel]_{z_1}\frac{\mathrm{d}z_1}{\mathrm{d}t}
+        +2\int_{z_1}^{z_2}\frac{\mathrm{d}}{\mathrm{d}t}(mv_\parallel)\,{\rm d}z \\
+        &=2\int_{z_1}^{z_2}\frac{\mathrm{d}}{\mathrm{d}t}(mv_\parallel)\,{\rm d}z \\
+        &=2\int_{z_1}^{z_2}F_\parallel\,{\rm d}z \\
+        &=2\int_{z_1}^{z_2}-\mu\nabla B\,{\rm d}z \\
+        &=-2\mu\int_{z_1}^{z_2}\nabla B\,{\rm d}z =0
+        \end{aligned}
+        $$
+    
+    5. 应用：
+        
+        费米 Fermi 加速（纵向不变量 $J$）：粒子在相向运动的磁镜中被反射会增加能量、加速。增加 $v_\parallel,W_\parallel$
+
+        Betatron 加速（横向不变量 $\mu$）：磁场时间缓变 $\Rightarrow$ 环向电场 $\Rightarrow$ 横向回旋运动加速，增加 $v_\perp,W_\perp$
+
+
