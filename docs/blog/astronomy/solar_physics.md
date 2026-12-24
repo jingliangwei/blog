@@ -553,4 +553,83 @@
 
         Betatron 加速（横向不变量 $\mu$）：磁场时间缓变 $\Rightarrow$ 环向电场 $\Rightarrow$ 横向回旋运动加速，增加 $v_\perp,W_\perp$
 
+## MHD concepts and equations
+
+MagnetoHydro Dynamics
+
+- Useful for:
+
+    solar atmosphere, solar wind, heliosphere, and Earth's magnetosphere
+
+    Not useful for:
+
+    turbulent solar wind, megnetic reconnection, small-scale dynamics in Earth's magnetosphere, solar photosphere/chromosphere
+
+- Lagrange v.s. Euler description:
+
+    the convective derivative:
+    $$
+    \underbrace{\frac{\mathrm{d}A}{\mathrm{d}t}}_{\text{Lagrange description}}=\underbrace{\frac{\partial A}{\partial t}}_{\text{Euler description}}+
+    \underbrace{(u\cdot\nabla)A}_{\text{convective derivative}}
+    $$
+
+- Equations:
+
+    1. Mass conservation / continuity equation
+    $$
+    \frac{\partial\rho}{\partial t}+\nabla\cdot(\rho\vec{v})=0
+    $$
+    $$
+    \frac{\partial\rho}{\partial t}+\underbrace{\vec{v}\cdot\nabla\rho}_{\text{advection}}=\underbrace{-\rho\nabla\cdot\vec{v}}_{\text{ccompression}}
+    $$
+
+    2. Momentum equation
+    $$
+    \rho\left(\frac{\partial}{\partial t}+\vec{v}\cdot\nabla\right)\vec{v}=-\nabla\cdot P+\rho_q\vec{E}+\vec{J}\times\vec{B}
+    $$
+
+    3. Equations of state
+    $$
+    P=nkT
+    $$
+    $$
+    \frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{P}{\rho^\gamma}\right)=\left(\frac{\partial}{\partial t}+\vec{v}\cdot\nabla\right)(P\rho^{-\gamma})=0
+    $$
+    $$
+    \left(\frac{\partial}{\partial t}+\vec{v}\cdot\nabla\right)P=-\gamma P\nabla\cdot\vec{v}
+    $$
+
+    4. Maxwells equations
+        $$
+        \begin{aligned}
+        \nabla\times\vec{E}&=-\frac{\partial\vec{B}}{\partial t} \\
+        \nabla\cdot\vec{E}&=\frac{\rho_q}{\varepsilon_0} \\
+        \nabla\times\vec{B}&=\mu_0\vec{J}\underbrace{+\mu_0\varepsilon_0\frac{\partial\vec{E}}{\partial t}}_{\text{displacement current can be dropped}} \\
+        \nabla\cdot\vec{B}&=0
+        \end{aligned}
+        $$
+
+        这里麦克斯韦-安培定律的位移电流项在非相对论情况下可忽略：
+        $$
+        \nabla\times\vec{E}=-\frac{\partial\vec{B}}{\partial t}\leadsto\frac{E}{L}\sim\frac{B}{T}\Rightarrow E\sim Bv
+        $$
+        $$
+        \nabla\times\vec{B}\sim \frac{B}{L}
+        $$
+        $$
+        \mu_0\varepsilon_0\frac{\partial\vec{E}}{\partial t}\sim\frac{E}{c^2 T}\sim\frac{v^2}{c^2}\frac{B}{L}
+        $$
+        非相对论时 $v\ll c$ ，位移电流项可忽略
+
+    5. Generalized Ohms law
+        $$
+        \underbrace{\vec{E}+\vec{v}\times\vec{B}}_{\text{Electric field}}=
+        \underbrace{\eta\vec{J}}_\text{Resistive}+
+        \underbrace{
+        \underbrace{\frac{1}{ne}(\vec{J}\times\vec{B})}_\text{Hall term}-
+        \underbrace{\frac{1}{ne}\nabla\cdot P_e}_\text{Electron anisotropy}+
+        \underbrace{\frac{m_e}{ne^2}\frac{\partial\vec{J}}{\partial t}}_\text{Electron inertia}
+        }_\text{small on long length and time scales with weak currents}
+        $$
+        $\eta$ is resistivity
 
