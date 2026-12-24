@@ -155,3 +155,159 @@
         （6）X射线亮斑：短暂偶极浮现区，相反极性磁碎片对消
 
         （7）冕洞：大尺度开放磁力线
+
+## 太阳风
+
+- Parker 太阳风模型：
+
+    日冕处于球对称的等温稳恒膨胀状态
+    $$
+    \frac{\partial v_r}{\partial r}=\frac{v_r}{r}\left(\frac{2c_s^2-GM/r}{v_r^2-c_s^2}\right)
+    $$
+
+    临界声速点 $(r_s,c_s)$: $r_s=\dfrac{GM}{2c_s^2}$
+
+- 特点：
+
+    温度增加，声速临界点向日面移动；临界声速以及太阳风速度增加；
+
+    太阳风的加速大部分发生在临界点内。
+
+- 观测发现太阳风含有高速太阳风和低速太阳风两种成分。
+
+    Parker 解和低速太阳风的观测速度基本一致。
+
+    太阳风的主体是高速太阳风，主要来自于冕洞。
+
+- Parker 螺旋线：
+
+    太阳风径向外流，由于太阳自转和磁冻结，行星际磁场的磁力线呈螺旋形。
+
+    太阳活动极小时，行星际磁场：冕洞的开放磁力线/高速太阳风+盔状冕流/闭合磁力线/低速太阳风
+
+    太阳磁场拓扑 Solar magnetic topology:
+        
+        Open magnetic field line, closed magnetic field line
+
+        Helmet streamers, pseudostreamers
+
+- 日球层电流片 (Heliospheric current sheet)
+- 日球层结构：
+
+    Heliosphere: region of space in which the solar wind and solar magnetic field dominate over the interstellar medium and the galactic magnetic field.
+
+    终止激波 Termination shock: the point where the solar wind becomes slower than the speed of sound.
+
+    日球层鞘 Heliosheath: the region beyond the termination shock.
+
+    日球层顶 Heliopause: boundary of the heliosphere; the interstellar medium and solar wind pressures balance.
+
+    Sun $\xrightarrow{1\,{\rm AU}}$ Earth $\xrightarrow{10\,{\rm AU}}$ Saturn $\xrightarrow{10^2\,{\rm AU}}$ Termination shock, Heliopause, Kuiper Belt $\rightarrow$ interstellar medium, Oort Cloud
+
+- 太阳系边界：
+    
+    太阳风影响范围为日球层，80-150 AU；
+
+    引力影响范围为奥尔特云，5-10 万 AU
+
+- 太阳系边际：日球层顶和终止激波之间的日球层边缘区域
+
+## 黑体辐射基本规律
+
+- 太阳常数 solar constant:
+
+    在日地平均距离上，地球大气上界、垂直于太阳光线的单位面积上，单位时间接受到的太阳全谱总辐射能量
+    $$
+    S_\odot=\frac{L_\odot}{4\pi\cdot(1\,{\rm AU})^2}\approx 1361\,{\rm W}\,{\rm m}^{-2}
+    $$
+
+- 黑体辐射普朗克公式 Planck's law of black-body radiation
+    $$
+    B_\nu(T)=\frac{2h\nu^3}{c^2}\frac{1}{\mathrm{e}^{h\nu/kT}-1}
+    $$
+- 维恩位移定律 Wien's displacement law
+    $$
+    \lambda_{\rm max}T=b=2.897\times 10^{-3}\,{\rm m}\,{\rm K}
+    $$
+- 斯特藩-玻尔兹曼定律 Stefan-BOltzmann law
+    $$
+    F=\sigma_{\rm SB}T^4
+    $$
+
+## 等离子体基本概念
+
+- 太阳的等离子体状态：
+
+    内核、辐射区、对流区：热碰撞电离。从内向外，温度降低，电离度降低；
+
+    光球：弱部分电离，热碰撞电离-复合平衡
+
+    色球：部分电离，热碰撞电离+日冕光电离
+
+    过渡区：快速过渡到完全电离
+
+    日冕：几乎完全电离，等离子体磁加热电离
+
+- 等离子体定义：
+
+    由大量的带电粒子组成的非束缚态的宏观体系
+
+    - 非束缚性：基本粒子是电子、离子，而非其结合体
+
+    - 粒子与电磁场不可分割
+
+    - 集体效应起主导作用
+
+- 等离子体振荡/朗缪尔振荡 Langmuir
+
+    把离子当作均匀分布的正电荷背景，振荡只是电子的集体运动
+    $$
+    m_e\frac{\mathrm{d}^2x}{\mathrm{d}t^2}=-eE
+    $$
+    电场是电子运动产生的电荷分离引起的 $E=n_e ex/\varepsilon_0$
+    $$
+    m_e\frac{\mathrm{d}^2x}{\mathrm{d}t^2}=-\frac{n_e e^2}{\varepsilon_0}x
+    $$
+    对比简谐运动方程
+    $$
+    \frac{\mathrm{d}^2x}{\mathrm{d}t^2}+\omega^2 x=0
+    $$
+    则等离子体电子 plasma-electron 振荡频率
+    $$
+    \omega_{\rm pe}=\sqrt{\frac{n_e e^2}{m_e\varepsilon_0}}
+    $$
+
+    等离子体电子振荡特征时间 $\tau_{\rm pe}=1/\omega_{\rm pe}$ 是衡量等离子体准电中性的时间下限。
+
+- 德拜屏蔽 Debye
+
+    在等离子体内引入电场，自由电荷移动，屏蔽电场。
+
+    在德拜长度 $\lambda_{\rm D}$ 内，外电场能被感受到；在德拜长度之外，电场被屏蔽，电势衰减为零。
+
+- 碰撞等离子体：德拜长度内的库仑相互作用不可忽略，如太阳光球、色球、地球电离层
+
+    无碰撞等离子体：德拜长度内的库仑相互作用可忽略，如日冕、太阳风、磁层、星际风
+
+- 等离子体辐射：
+
+    非相干辐射：单个电荷运动产生的辐射（轫致辐射、回旋同步辐射、离子发射线）
+
+    相干辐射：等离子体不稳定性激发的辐射（电子束流）
+
+    轫致辐射：自由带电粒子受外场作用，运动速度变化产生辐射。连续 X 光谱。主要是电子-离子作用。
+
+    回旋辐射：相同洛伦兹力，电子加速度大，主要是电子的回旋辐射。毫米微波。
+
+    （非相对论电子回旋：回旋辐射；相对论电子回旋：同步辐射）
+
+- 等离子体描述方法：
+
+    （1）单粒子轨道描述（忽略了粒子间作用）
+
+    （2）统计描述（动理学方程）
+    
+    （3）磁流体描述（忽略了单个粒子运动）
+
+    （4）粒子模拟
+
