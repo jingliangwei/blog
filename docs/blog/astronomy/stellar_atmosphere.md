@@ -107,7 +107,7 @@ luminosity/magnitude v.s. effective temperature/光谱型
 
 ### 热动平衡状态
 
-- 温度是平衡状态的位移参量。
+- 温度是平衡状态的唯一参量。
 
     处于热力学平衡状态的系统内各点温度 $T$ 相同，且不随时间变化。
 
