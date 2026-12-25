@@ -1232,3 +1232,52 @@ Magnetic Reconnection
     - 新浮磁流模型
     - 磁环相互作用模型
 
+## 日冕物质抛射
+
+coronal mass ejection
+
+- 日珥 prominence ：冷（一万度左右）而致密（$10^{11}\,{\rm cm}^{-3}$ 左右）的被磁场束缚的气体结构悬浮在热（一百万度左右）而稀薄（$10^9\,{\rm cm}^{-3}$ 左右）的日冕中
+
+    暗条 filament ：日珥在日轮上的投影，日珥吸收光球的 H$\alpha$ 辐射，形成暗条
+
+- CME 结构：三分量结构
+
+    亮环
+
+    暗腔
+
+    亮核
+
+- ICME 行星际日冕物质抛射
+
+    - 电子速度分布：Core electrons + Suprathermal electrons: (Halo + Strahl)
+
+    - 常见观测特征：
+
+        (1) stronger than ambient magnetic field
+
+        (2) relatively quiet and smooth rotation in magnetic field
+
+        (3) Bidirectional electron strahls
+
+        (4) 双向的低能质子流
+
+        (5) helium abundance enhancement
+
+        (6) enhanced charge states of oxygen and iron (e.g., O7/O6, $\langle Q_{\rm Fe}\rangle$)
+
+        (7) 膨胀的速度特征（前缘速度高，后缘速度低）
+
+        (8) low proton temperature
+
+        (9) 低等离子体 $\beta$ 值
+
+        (10) Forbush Decrease: 宇宙线强度迅速下降，缓慢回升
+    
+    - Magnetic Cloud 磁云：有明显磁绳/磁环结构的 ICME
+
+- 地球空间天气效应：
+
+    地磁暴、极光、高能粒子事件、地面技术系统
+
+    主要是 ICME 把太阳爆发能量和等离子体带到地球，通过其强度、螺旋拓扑和南向分量 $B_z$ 控制日侧磁重联效率与能量注入率。
