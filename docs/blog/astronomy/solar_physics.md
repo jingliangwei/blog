@@ -1182,3 +1182,53 @@ Magnetic Reconnection
 
     - $\alpha$-effect: Toroidal field $\xrightarrow{\text{helical turbulent motion due to Coriolis force}}$ Poloidal field
 
+## 太阳耀斑
+
+- 定义：
+
+    太阳电磁辐射在短时间内急剧增大，伴有强烈的粒子辐射，总能量约 $10^{28}-10^{32}\,{\rm erg}$ ，持续时间多在数分钟到数十分钟。
+    绝大部分耀斑发生在黑子附近的谱斑区。耀斑出现在太阳的色球层。
+
+- 分级：
+
+    根据软 X 射线流量（$1-8\overset{\circ}{\mathrm{A}}$ 波段）分五级：A,B,C,M,X
+
+    C: $10^{-6}-10^{-5}\,{\rm W}\,{\rm m}^{-2}$ at Earth, e.g., C4.2 means maximum flux is $4.2\times10^{-6}\,{\rm W}\,{\rm m}^{-2}$
+
+    M: $10^{-5}-10^{-4}\,{\rm W}\,{\rm m}^{-2}$ at Earth
+
+    X: $>10^{-4}\,{\rm W}\,{\rm m}^{-2}$ at Earth
+
+- 传统分类：
+
+    - 致密耀斑 compact flare
+    - 双带耀斑 two-ribbon flare
+
+- 耀斑爆发不同阶段：
+
+    - 前相 pre-flare phase
+    - 闪相 / 脉冲相 impulsive phase
+    - 缓变相 gradual phase / 衰减相 decay phase
+    - 后相 late phase
+
+- 耀斑的能量来源为活动区中磁场的自由能
+
+- 耀斑前兆：
+
+    活动区暗条内部骚动、膨胀和缓慢上升
+
+    谱斑区增量
+
+    软 X 射线出现小爆发
+
+    出现 S 形结构 Sigmoid
+
+- 模型：
+
+    - 标准耀斑模型，耀斑环、反平行重联
+
+    - Tether Cutting 系绳切断模型
+    - Breakout 磁爆裂模型
+    - 新浮磁流模型
+    - 磁环相互作用模型
+
