@@ -799,4 +799,257 @@ MagnetoHydro Dynamics
 
 - MHD uses the low-frequency (慢于等离子体振荡，准电中性), long wavelength (空间尺度大于德拜长度、粒子回旋半径、平均自由程等) approximation
 
+## MHD waves
+
+### 简谐波
+
+单色波 $\vec{E}(\vec{r},t)=\vec{E}_0\exp[{\rm i}(\vec{k}\cdot\vec{r}-\omega t)]$
+
+物理量取实部 $\vec{E}(\vec{r},t)=\vec{E}_0\cos(\vec{k}\cdot\vec{r}-\omega t)$
+
+相速度 $v_p=\left(\dfrac{\mathrm{d}x}{\mathrm{d}t}\right)_{\phi={\rm const}}=\dfrac{\omega}{k}$
+
+群速度 $v_g=\dfrac{\mathrm{d}\omega}{\mathrm{d}k}$
+
+色散关系 $\omega(k)$
+
+- 声波
+
+    流体方程
+    $$
+    \left\{\begin{array}{l}
+        \dfrac{\partial\rho}{\partial t}+\nabla\cdot(\rho\vec{v})=0 \\
+        \rho\dfrac{\mathrm{d}\vec{v}}{\mathrm{d}t}=\rho\left(\dfrac{\partial\vec{v}}{\partial t}+\vec{v}\cdot\nabla\vec{v}\right)=-\nabla p \\
+        p\rho^{-\gamma}={\rm const}
+    \end{array}\right.
+    $$
+    做微扰
+    $$
+    \left\{\begin{array}{l}
+        \rho=\rho_0+\rho' \\
+        p=p_0+p' \\
+        \vec{v}=\vec{v}_0+\vec{v}'\quad (\vec{v}_0=0)
+    \end{array}\right.
+    $$
+    $$
+    \Rightarrow
+    \left\{\begin{array}{l}
+        \dfrac{\partial\rho'}{\partial t}+\rho_0\nabla\cdot\vec{v}'=0 \\
+        \rho_0\dfrac{\partial\vec{v}'}{\partial t}=-\nabla p' \\
+        p'=\gamma\dfrac{p_0\rho'}{\rho_0}
+    \end{array}\right.
+    $$
+    扰动由不同频率扰动叠加（傅里叶展开） $Q=\sum Q'\exp[{\rm i}(\vec{k}\cdot\vec{r}-\omega t)]$ ，有 $\partial_t\rightarrow -{\rm i}\omega$, $\nabla\rightarrow {\rm i}\vec{k}$
+    $$
+    \Rightarrow
+    \left\{\begin{array}{l}
+        -\omega\rho'+\rho_0\vec{k}\cdot\vec{v}'=0 \\
+        -\omega\rho_0\vec{v}'=-\vec{k}p' \\
+        p'=\gamma\dfrac{p_0\rho'}{\rho_0}
+    \end{array}\right.
+    $$
+    消去 $\vec{v}'$ 和 $p'$ 有
+    $$
+    \omega^2=\gamma\frac{p_0}{\rho_0}k^2
+    $$
+    故声速 (acoustic speed) 为
+    $$
+    c_s=\sqrt{\gamma\frac{p_0}{\rho_0}}
+    $$
+
+### 阿尔芬波 Alfven wave
+
+- Alfven wave
+
+    理想磁流体方程
+    $$
+    \left\{\begin{array}{l}
+        \dfrac{\partial\rho}{\partial t}+\nabla\cdot(\rho\vec{v})=0 \\
+        \rho\dfrac{\mathrm{d}\vec{v}}{\mathrm{d}t}=\rho\left(\dfrac{\partial\vec{v}}{\partial t}+\vec{v}\cdot\nabla\vec{v}\right)=-\nabla p+\vec{J}\times\vec{B}=-\nabla\left(p+\dfrac{B^2}{2\mu_0}\right)+\dfrac{\vec{B}\cdot\nabla\vec{B}}{\mu_0} \\
+        \dfrac{\partial\vec{B}}{\partial t}=\nabla\times(\vec{v}\times\vec{B}),\quad\nabla\cdot\vec{B}=0 \\
+        \left(\dfrac{\partial}{\partial t}+\vec{v}\cdot\nabla\right)p = -p\gamma\nabla\cdot\vec{v}
+    \end{array}\right.
+    $$
+    做线性微扰
+    $$
+    \left\{\begin{array}{l}
+        \rho=\rho_0+\rho' \\
+        p=p_0+p' \\
+        \vec{B}=\vec{B}_0+\vec{B}' \\
+        \vec{E}=\vec{E}_0+\vec{E}'\quad (\vec{E}_0=0) \\
+        \vec{v}=\vec{v}_0+\vec{v}'\quad (\vec{v}_0=0)
+    \end{array}\right.
+    $$
+    $$
+    \Rightarrow
+    \left\{\begin{array}{l}
+        \dfrac{\partial\rho'}{\partial t}+\rho_0\nabla\cdot\vec{v}'=0 \\
+        \rho_0\dfrac{\partial\vec{v}'}{\partial t}=-\nabla p'-\nabla\dfrac{\vec{B}_0\cdot\vec{B'}}{\mu_0}+\dfrac{\vec{B}_0\cdot\nabla\vec{B}'}{\mu_0} \\
+        \dfrac{\partial\vec{B}'}{\partial t}=-\vec{B}_0(\nabla\cdot\vec{v}')+\vec{B}_0\cdot\nabla\vec{v}' \\
+        \nabla\cdot\vec{B}'=0 \\
+        \dfrac{\partial p'}{\partial t}=-\gamma p_0\nabla\cdot\vec{v}'
+    \end{array}\right.
+    $$
+    扰动由不同频率扰动叠加（傅里叶展开） $Q=\sum Q'\exp[{\rm i}(\vec{k}\cdot\vec{r}-\omega t)]$ ，有 $\partial_t\rightarrow -{\rm i}\omega$, $\nabla\rightarrow {\rm i}\vec{k}$
+    $$
+    \Rightarrow
+    \left\{\begin{array}{l}
+        -{\rm i}\omega\rho'+{\rm i}\vec{k}\cdot\vec{v}'\rho_0=0 \\
+        -{\rm i}\omega\rho_0\vec{v}'=-{\rm i}\vec{k}p'-{\rm i}\vec{k}\dfrac{\vec{B}_0\cdot\vec{B}}{\mu_0}+{\rm i}\dfrac{(\vec{B}_0\cdot\vec{k})\vec{B}'}{\mu_0} \\
+        -{\rm i}\omega\vec{B}'=-{\rm i}\vec{B}_0(\vec{k}\cdot\vec{v}')+{\rm i}(\vec{B}_0\cdot\vec{k})\vec{v}' \\
+        -{\rm i}\vec{k}\cdot\vec{B}'=0 \\
+        -{\rm i}\omega p'=-{\rm i}\gamma p_0\vec{k}\cdot\vec{v}'
+    \end{array}\right.
+    $$
+    有色散关系
+    $$
+    \vec{k}\cdot\vec{v}'\omega^4=\vec{k}\cdot\vec{v}'\left[k^2\omega^2(c_s^2+v_A^2)-k^2c_s^2(\vec{k}\cdot\vec{v}_A)^2\right]
+    $$
+    with $c_s=\sqrt{\gamma\dfrac{p_0}{\rho_0}}$, $\vec{v}_A=\dfrac{\vec{B}_0}{\sqrt{\rho_0\mu_0}}$
+
+    分两种情况求解：
+
+    （1）不可压缩 $\vec{k}\cdot\vec{v}=0$
+
+    （2）可压缩 $\vec{k}\cdot\vec{v}\neq 0\Rightarrow$ $\omega^4-k^2\omega^2(c_s^2+v_A^2)+k^2c_s^2(\vec{k}\cdot\vec{v}_A)^2=0$
+
+1. Shear Alfven wave 剪切阿尔芬波 ($\vec{k}\cdot\vec{v}=0$, 不可压缩)
+
+    理想磁流体方程
+    $$
+    \left\{\begin{array}{l}
+        \dfrac{\partial\rho}{\partial t}+\nabla\cdot(\rho\vec{v})=0 \\
+        \rho\dfrac{\mathrm{d}\vec{v}}{\mathrm{d}t}=\rho\left(\dfrac{\partial\vec{v}}{\partial t}+\vec{v}\cdot\nabla\vec{v}\right)=-\nabla p+\vec{J}\times\vec{B}=-\nabla\left(p+\dfrac{B^2}{2\mu_0}\right)+\dfrac{\vec{B}\cdot\nabla\vec{B}}{\mu_0} \\
+        \dfrac{\partial\vec{B}}{\partial t}=\nabla\times(\vec{v}\times\vec{B}),\quad\nabla\cdot\vec{B}=0 \\
+        p=c\rho^\gamma
+    \end{array}\right.
+    $$
+    做线性微扰
+    $$
+    \left\{\begin{array}{l}
+        \rho=\rho_0+\rho' \\
+        p=p_0+p' \\
+        \vec{B}=\vec{B}_0+\vec{B}' \\
+        \vec{E}=\vec{E}_0+\vec{E}'\quad (\vec{E}_0=0) \\
+        \vec{v}=\vec{v}_0+\vec{v}'\quad (\vec{v}_0=0)
+    \end{array}\right.
+    $$
+    $$
+    \Rightarrow
+    \left\{\begin{array}{l}
+        \dfrac{\partial\rho'}{\partial t}+\rho_0\nabla\cdot\vec{v}'=0 \\
+        \rho_0\dfrac{\partial\vec{v}'}{\partial t}=-\nabla p'-\nabla\dfrac{\vec{B}_0\cdot\vec{B'}}{\mu_0}+\dfrac{\vec{B}_0\cdot\nabla\vec{B}'}{\mu_0} \\
+        \dfrac{\partial\vec{B}'}{\partial t}=-\vec{B}_0(\nabla\cdot\vec{v}')+\vec{B}_0\cdot\nabla\vec{v}' \\
+        \nabla\cdot\vec{B}'=0 \\
+        p'=\gamma\dfrac{p_0}{\rho_0}\rho'
+    \end{array}\right.
+    $$
+    扰动由不同频率扰动叠加（傅里叶展开） $Q=\sum Q'\exp[{\rm i}(\vec{k}\cdot\vec{r}-\omega t)]$ ，有 $\partial_t\rightarrow -{\rm i}\omega$, $\nabla\rightarrow {\rm i}\vec{k}$
+    $$
+    \Rightarrow
+    \left\{\begin{array}{l}
+        -{\rm i}\omega\rho'+{\rm i}\vec{k}\cdot\vec{v}'\rho_0=0 \\
+        -{\rm i}\omega\rho_0\vec{v}'=-{\rm i}\vec{k}p'-{\rm i}\vec{k}\dfrac{\vec{B}_0\cdot\vec{B}}{\mu_0}+{\rm i}\dfrac{(\vec{B}_0\cdot\vec{k})\vec{B}'}{\mu_0} \\
+        -{\rm i}\omega\vec{B}'=-{\rm i}\vec{B}_0(\vec{k}\cdot\vec{v}')+{\rm i}(\vec{B}_0\cdot\vec{k})\vec{v}' \\
+        -{\rm i}\vec{k}\cdot\vec{B}'=0 \\
+        p'=c_s^2\rho'
+    \end{array}\right.
+    $$
+    with $c_s^2=\gamma p_0/\rho_0$
+
+    由于不可压缩 $\vec{k}\cdot\vec{v}'=0$ $\Rightarrow \vec{k}\perp\vec{v}'$, 并且 $\vec{k}\cdot\vec{B}'=0$ $\Rightarrow\vec{k}\perp\vec{B}'$
+    $$
+    \Rightarrow
+    \left\{\begin{array}{l}
+        \rho'=0 \\
+        \omega\rho_0\vec{v}'=-\dfrac{\vec{B}_0\cdot\vec{k}}{\mu_0}\vec{B}' \\
+        -\omega\vec{B}'=(\vec{B}_0\cdot\vec{k})\vec{v}' \\
+        p'=c_s^2\rho'
+    \end{array}\right.
+    $$
+    由第 2 和第 3 式消去 $\vec{v}'$ 给出色散关系
+    $$
+    \omega^2=\frac{(\vec{B}_0\cdot\vec{k})^2}{\rho_0\mu_0}=\frac{(B_0k\cos\theta)^2}{\rho_0\mu_0}\Rightarrow\frac{\omega}{k}=\frac{B_0|\cos\theta|}{\sqrt{\rho_0\mu_0}}= v_A|\cos\theta|
+    $$
+    $$
+    \omega=kv_A|\cos\theta|=k_\parallel v_A
+    $$
+    with $\vec{v}_A=\vec{B}_0/\sqrt{\rho_0\mu_0}$
+
+    - 特点：
+
+        不可压，无密度和热压扰动 $\rho'=p'=0$
+
+        速度扰动和磁场扰动矢量平行或反平行 $\vec{k}\perp\vec{v}'$, $\vec{k}\perp\vec{B}'$
+
+        横波，从线性化的动量方程的 $\vec{k}$ 方向分量 $p'+\dfrac{\vec{B}_0\cdot\vec{B}'}{\mu_0}=0$ 可以看出 $\vec{B}_0\cdot\vec{B}'=0$ ，故速度扰动和磁场扰动均与背景磁场垂直
+
+        由磁张力驱动
+
+2. 冷等离子体近似下的可压缩阿尔芬波
+    
+    冷等离子体近似 $c_s^2=0$
+
+    色散关系：
+    $$
+    \omega^4-k^2\omega^2(c_s^2+v_A^2)+k^2c_s^2(\vec{k}\cdot\vec{v}_A)^2=0
+    $$
+    $$
+    \Rightarrow \omega=kv_A
+    $$
+
+    - 特点：
+
+        可压
+
+        纵横混合模式
+
+        四个矢量 $\vec{B}_0,\vec{B}',\vec{k},\vec{v}$ 共面
+
+        回复力为 磁压力+磁张力
+    
+3. Magneto-acoustic wave 磁声波
+
+    色散关系：
+    $$
+    \omega^4-k^2\omega^2(c_s^2+v_A^2)+k^2c_s^2(\vec{k}\cdot\vec{v}_A)^2=0
+    $$
+    $$
+    v_p^2=\left(\frac{\omega}{k}\right)^2=\frac{1}{2}\left[(c_s^2+v_A^2)\pm\sqrt{(c_s^2+v_A^2)^2-4c_s^2v_A^2\cos^2\theta}\right]
+    $$
+
+    回复力：热压力、磁压力、磁张力，前二者驱动纵波分量，后者驱动横波分量
+
+    慢波：热压扰动和磁压扰动反相
+
+    快波：热压扰动和磁压扰动同相
+
+- 可传播方向是各种 Alfven wave 最大的区别之一。
+
+    慢波与剪切 Alfven 波类似，在垂直方向上不传播；
+
+    快波在各个方向都能传播，在垂直方向上速度最大，平行方向速度最小。
+
+    如果观测到扰动横跨磁力线或者磁结构传播，一般可判定为快波。
+
+- 扭转阿尔芬波，柱状磁流管中的剪切阿尔芬波，沿着方位角方向振荡
+
+- 不稳定性：
+
+    - 色散关系线性分析/正模分析
+
+        $\omega=\omega_r+{\rm i}\omega_i$
+
+        $$
+        \Rightarrow \vec{E}(\vec{r},t)=\vec{E}_0\exp[\omega_i t]\exp[{\rm i}(\vec{k}\cdot\vec{r}-\omega_r t)]
+        $$
+    
+    - 腊肠 sausage 不稳定性、扭曲 kink 不稳定性
+
+    - 瑞利-泰勒 Rayleigh-Taylor 不稳定性：流体“头重脚轻”
+
+    - 开尔文-亥姆霍兹 Kelvin-Helmholtz 不稳定性：两相流平行流动，界面切向扰动不稳定
+
+        如果切向存在磁场，磁张力对扰动有致稳作用。当流速差大于阿尔芬速度 $v_A$ 两倍时失稳
+
 
