@@ -633,3 +633,170 @@ MagnetoHydro Dynamics
         $$
         $\eta$ is resistivity
 
+## ideal MHD
+
+- 磁流体力学方程组
+    - 连续性方程
+    $$
+    \frac{\partial\rho}{\partial t}+\nabla\cdot(\rho\vec{v})=0
+    $$
+    - 运动方程
+    $$
+    \rho\frac{\mathrm{d}\vec{v}}{\mathrm{d}t}=-\nabla p+\rho \vec{g}+\vec{J}\times\vec{B}
+    $$
+    - 状态方程
+    $$
+    \left(\frac{\partial}{\partial t}+\vec{v}\cdot\nabla\right)p=-p\gamma\nabla\cdot\vec{v}
+    $$
+    - 磁感应方程 （Plasma 对电磁场的响应）
+    $$
+    \frac{\partial\vec{B}}{\partial t}=\nabla\times(\nabla\times\vec{B})+\eta\nabla^2\vec{B}
+    $$
+
+- 磁感应方程推导
+    
+    欧姆定律 $\vec{J}=\sigma(\vec{E}+\vec{v}\times\vec{B})$
+
+    安培定律 $\nabla\times\vec{B}=\mu_0\vec{J}$
+
+    法拉第定律
+    $$
+    \begin{aligned}
+        \frac{\partial\vec{B}}{\partial t}=-\nabla\times\vec{E}&=-\nabla\times\left(\frac{\vec{J}}{\sigma}-\vec{v}\times\vec{B}\right) \\
+        &=\nabla\times(\vec{v}\times\vec{B})-\nabla\times\left(\frac{\vec{J}}{\sigma}\right) \\
+        &=\nabla\times(\vec{v}\times\vec{B})-\nabla\times\left(\frac{\nabla\times\vec{B}}{\sigma\mu_0}\right) \\
+        &=\nabla\times(\vec{v}\times\vec{B})-\frac{1}{\sigma\mu_0}\nabla(\nabla\cdot\vec{B})+\frac{1}{\sigma\mu_0}\nabla^2\vec{B} \\
+        &=\nabla\times(\vec{v}\times\vec{B})+\frac{1}{\sigma\mu_0}\nabla^2\vec{B}
+    \end{aligned}
+    $$
+    其中 $\eta=\dfrac{1}{\sigma\mu_0}$ 为磁扩散率
+
+- 电场力：准中性条件，电场力作为内力抵消了
+
+    磁场力/洛伦兹力: $\vec{J}\times\vec{B}$ 可以分解为磁压力+磁张力
+
+    利用矢量恒等式 $\nabla(\vec{A}\cdot\vec{B})=(\vec{A}\cdot\nabla)\vec{B}+(\vec{B}\cdot\nabla)\vec{A}+\vec{A}\times(\nabla\times\vec{B})+\vec{B}\times(\nabla\times\vec{A})$
+    有 $2(\nabla\times\vec{B})\times\vec{B}=-\nabla B^2+2(\vec{B}\cdot\nabla)\vec{B}$
+    $$
+    \vec{J}\times\vec{B}=\frac{(\nabla\times\vec{B})\times\vec{B}}{\mu_0}=
+    \underbrace{-\frac{\nabla B^2}{2\mu_0}}_\text{磁压力}+
+    \underbrace{\frac{(\vec{B}\cdot\nabla)\vec{B}}{\mu_0}}_\text{磁张力}
+    $$
+
+- 国际单位制 (SI, Système International d'Unités) v.s. 高斯单位制 (CGS-Gaussian)
+
+    SI: 显式出现 $\mu_0,\varepsilon_0$
+
+    CGS-Gaussian: 用 $c,4\pi$ 代替: $\mu_0\rightarrow 4\pi$, $\varepsilon_0\rightarrow \dfrac{1}{4\pi}$, $\partial_t\rightarrow\dfrac{1}{c}\partial_t$ （$\vec{v},\vec{J}$ 也暗含时间导数，需要除以光速 $c$）
+
+    | 公式 | SI | CGS-Gaussian |
+    |:---|:---|:---|
+    | 库仑定律 | $F=\dfrac{1}{4\pi\varepsilon_0}\dfrac{q_1 q_2}{r^2}$ | $F=\dfrac{q_1 q_2}{r^2}$ | 
+    | 洛伦兹力 | $\vec{F}=q(\vec{E}+\vec{v}\times\vec{B})$ | $\vec{F}=q\left(\vec{E}+\dfrac{\vec{v}}{c}\times\vec{B}\right)$ |
+    | 磁压 | $P_B=\dfrac{B^2}{2\mu_0}$ | $P_B=\dfrac{B^2}{8\pi}$ |
+    | 磁能密度 | $u_B=\dfrac{1}{2}\vec{B}\cdot\vec{H}=\dfrac{B^2}{2\mu_0}$ | $u_B=\dfrac{B^2}{8\pi}$ |
+    | 高斯定律 | $\nabla\cdot\vec{E}=\dfrac{\rho}{\varepsilon_0}$ | $\nabla\cdot\vec{E}=4\pi\rho$ |
+    | 高斯磁定律 | $\nabla\cdot\vec{B}=0$ | $\nabla\cdot\vec{B}=0$ |
+    | 法拉第电磁感应定律 | $\nabla\times\vec{E}=-\dfrac{\partial\vec{B}}{\partial t}$ | $\nabla\times\vec{E}=-\dfrac{1}{c}\dfrac{\partial \vec{B}}{\partial t}$ |
+    | 安培-麦克斯韦定律 | $\nabla\times\vec{B}=\mu_0\vec{J}+\mu_0\varepsilon_0\dfrac{\partial\vec{E}}{\partial t}$ | $\nabla\times\vec{B}=\dfrac{4\pi}{c}\vec{J}+\dfrac{1}{c}\dfrac{\partial\vec{E}}{\partial t}$ |
+
+- 磁静平衡态
+
+    力学平衡 $\rho\dfrac{\mathrm{d}\vec{v}}{\mathrm{d}t}=-\nabla p+\rho\vec{g}+\vec{J}\times\vec{B}=0$
+
+    无重力时 $-\nabla p+\vec{J}\times\vec{B}=0$ $\Rightarrow\vec{B}\cdot\nabla p=0,\vec{J}\cdot\nabla p=0$ 即磁力线和电流线都在等压面上
+
+    如果沿着磁场方向磁场不变，磁张力为零，平衡条件为 $\nabla p-\vec{J}\times\vec{B}=\nabla\left(p+\dfrac{B^2}{2\mu_0}\right)=0$
+    $\Rightarrow \underbrace{p}_\text{热压}+\underbrace{\dfrac{B^2}{2\mu_0}}_\text{磁压}={\rm const}$
+
+    - 等离子体 $\beta$ 值为热压与磁压之比 $\beta\equiv\dfrac{p}{B^2/2\mu_0}$
+
+        近地太阳风 $\beta\sim1$ 动能密度/动压远大于热压和磁压
+
+        高色球-低日冕 $\beta\ll 1$ 主要受磁场控制
+
+        光球 $\beta>1$
+
+        太阳内部 $\beta\gg 1$ 运动主导（发电机：运动产生磁场）
+
+- 磁雷诺数
+
+    磁感应方程
+    $$
+    \frac{\partial\vec{B}}{\partial t}=\nabla\times(\vec{v}\times\vec{B})+\eta\nabla^2\vec{B}
+    $$
+    $\nabla\times(\vec{v}\times\vec{B})\sim\dfrac{vB}{l}$ 运动感应电场产生的磁场
+
+    $\eta\nabla^2\vec{B}\sim\dfrac{\eta B}{l^2}$ 电导率对磁场的扩散衰减
+
+    定义磁雷诺数为第一项/第二项 $R_m=\dfrac{vl}{\eta}$
+
+- 耗散 resistive MHD
+
+    当 $R_m\ll 1$ ，磁扩散方程
+    $$
+    \frac{\partial\vec{B}}{\partial t}=\eta\nabla^2\vec{B}
+    $$
+    磁场从强的区域向弱的区域扩散，磁能转换为等离子体的动能和热能
+
+    扩散时标 $\tau$ 由对磁扩散方程量级估计给出
+    $$
+    \frac{B}{\tau}\sim\eta\frac{B}{l^2}\Rightarrow \tau=\frac{l^2}{\eta}
+    $$
+
+- 理想 ideal MHD
+
+    当 $R_m\gg 1$ ，磁冻结方程
+    $$
+    \frac{\partial\vec{B}}{\partial t}=\nabla\times(\vec{v}\times\vec{B})
+    $$
+
+    证明磁冻结：
+
+    记区域 $\mathcal{S}$ 被闭曲线 $\mathcal{C}$ 包围，通过 $\mathcal{S}$ 的磁通量
+    $$
+    \Psi=\int_\mathcal{S}\vec{B}\cdot{\rm d}\vec{S}
+    $$
+    磁通量的变化分为两部分：$\mathcal{S}$ 内磁场变化导致的 ${\rm d}\Psi_1$ 和流体移动导致边界曲线移动/区域面积变化导致的 ${\rm d}\Psi_2$
+
+    其中第一部分（利用法拉第定律和 Stokes 定理）
+    $$
+    \begin{aligned}
+    \frac{\mathrm{d}\Psi_1}{\mathrm{d}t}&=\int_\mathcal{S}\frac{\partial\vec{B}}{\partial t}\cdot{\rm d}\vec{S} \\
+    &=-\int_\mathcal{S}(\nabla\times\vec{E})\cdot{\rm d}\vec{S} \\
+    &=-\oint_\mathcal{C}\vec{E}\cdot{\rm d}\vec{l}
+    \end{aligned}
+    $$
+
+    第二部分：由于边界曲线 $\mathcal{C}$ 的移动导致的区域 $\mathcal{S}$ 面积变化为
+    $$
+    {\rm d}\vec{S}=\vec{v}{\rm d}t\times{\rm d}\vec{l}
+    $$
+    对应磁通量变化
+    $$
+    \begin{aligned}
+        \frac{\mathrm{d}\Psi_2}{\mathrm{d}t}&=\vec{B}\cdot{\rm d}\vec{S} \\
+        &=\oint_\mathcal{C}\vec{B}\cdot\vec{v}\times{\rm d}\vec{l} \\
+        &=-\oint_\mathcal{C}\vec{v}\times\vec{B}\cdot{\rm d}\vec{l}
+    \end{aligned}
+    $$
+
+    总磁通量变化
+    $$
+    \begin{aligned}
+        \frac{\mathrm{d}\Psi}{\mathrm{d}t}&=\frac{\mathrm{d}\Psi_1}{\mathrm{d}t}+\frac{\mathrm{d}\Psi_2}{\mathrm{d}t} \\
+        &=-\oint_\mathcal{C}\vec{E}\cdot{\rm d}\vec{l}-\oint_\mathcal{C}\vec{v}\times\vec{B}\cdot{\rm d}\vec{l} \\
+        &=-\oint_\mathcal{C}\left(\vec{E}+\vec{v}\times\vec{B}\right)\cdot{\rm d}\vec{l}
+    \end{aligned}
+    $$
+    在理想磁流体中，电导率 $\sigma\rightarrow\infty$ ，由欧姆定律 $\vec{J}=\sigma(\vec{E}+\vec{v}\times\vec{B})$ 可得电场 $\vec{E}+\vec{v}\times\vec{B}=0$ ，故任意随流体运动的闭合回路内的磁通量不变，即磁冻结。
+
+    - 磁冻结现象：冕环 (coronal loop)，太阳黑子，日珥，暗条，太阳风里的扭转阿尔芬波和帕克螺旋磁场结构。
+
+    - Strong field: matter move along field lines (beads on a wire)
+
+        Weak field: field lines are forced to move with the gas.
+
+- MHD uses the low-frequency (慢于等离子体振荡，准电中性), long wavelength (空间尺度大于德拜长度、粒子回旋半径、平均自由程等) approximation
+
+
