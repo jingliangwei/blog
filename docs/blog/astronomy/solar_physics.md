@@ -1052,4 +1052,57 @@ MagnetoHydro Dynamics
 
         如果切向存在磁场，磁张力对扰动有致稳作用。当流速差大于阿尔芬速度 $v_A$ 两倍时失稳
 
+## 磁重联
+
+Magnetic Reconnection
+
+- 定义：
+
+    在有限电导率的磁等离子体中，电流片中的磁力线自发或被迫断开和重新连接的过程，伴随有磁能的突然释放并转化为等离子体的动能和热能，引起带电粒子的加速和加热
+
+    (1) Anti-parallel reconnection
+
+    (2) Component reconnection (guide field reconnection)
+
+    Changes the field line topology, converts magnetic energy to kinetic energy (accelerate particles)
+
+- 基本概念：
+
+    入流区
+
+    出流区/耗散区/重联喷流
+
+    磁分界线
+
+- 磁冻结破坏：
+
+    （1）碰撞过程：电阻、粘滞，围绕磁力线运动的带电粒子被碰走
+
+    （2）无碰撞过程：磁力线间距小于回旋半径。不同磁力线上带电粒子随着磁力线相互靠近，无法分辨属于哪条磁力线
+
+- 重联率 $R\sim v_{\rm in}/v_{\rm out}$
+
+- 分类：
+
+    完全反向重联 v.s. 分量/引导场重联
+
+    碰撞重联 v.s. 无碰撞重联
+
+    慢速重联 v.s. 快速重联 $(M=v_{\rm in}/v_A)$
+
+    稳态重联 v.s. 非稳态重联 （稳态：重联过程中磁场位形和等离子体流动分布不随时间变化）
+
+    自发重联 v.s. 驱动重联 （自发：不稳定性引起；驱动：磁力线足点剪切运动）
+
+- 大尺度：理想磁流体
+
+    小尺度：不同“非理想”效应决定重联率
+
+    - Sweet-Parker：纯电阻 $\eta=1/\mu_0\sigma$ 重联率太慢
+
+    - Petschek：电阻+二维几何，引入慢模激波
+
+    - Petschek-like：引入慢波、小扩散区、开放 V 形出流
+
+    - Hall 重联：尺度到 $d_i$ 离子不再冻结，形成 Hall 电流/四极磁场；到 $d_e$ 电子也不再冻结，快速重联
 
