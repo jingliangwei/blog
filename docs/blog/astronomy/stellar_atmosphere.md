@@ -388,7 +388,7 @@ luminosity/magnitude v.s. effective temperature/光谱型
 
 - 物态方程 $\rho=\rho(P,T,X_i)$
 
-    总压强 $P=P_R+R_g$
+    总压强 $P=P_R+P_g$
 
 - 辐射压强 $P_R$
     $$

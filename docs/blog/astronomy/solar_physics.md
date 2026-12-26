@@ -229,7 +229,7 @@
     $$
     \lambda_{\rm max}T=b=2.897\times 10^{-3}\,{\rm m}\,{\rm K}
     $$
-- 斯特藩-玻尔兹曼定律 Stefan-BOltzmann law
+- 斯特藩-玻尔兹曼定律 Stefan-Boltzmann law
     $$
     F=\sigma_{\rm SB}T^4
     $$
