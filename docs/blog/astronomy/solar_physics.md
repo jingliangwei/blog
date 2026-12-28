@@ -650,7 +650,7 @@ MagnetoHydro Dynamics
     $$
     - 磁感应方程 （Plasma 对电磁场的响应）
     $$
-    \frac{\partial\vec{B}}{\partial t}=\nabla\times(\nabla\times\vec{B})+\eta\nabla^2\vec{B}
+    \frac{\partial\vec{B}}{\partial t}=\nabla\times(\vec{v}\times\vec{B})+\eta\nabla^2\vec{B}
     $$
 
 - 磁感应方程推导
